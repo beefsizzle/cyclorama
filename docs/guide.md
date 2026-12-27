@@ -57,7 +57,7 @@ The list also shows the wallpapers in the folder you're in and in the folder of 
 
 ## Update
 
-- **AUR:** update it with the rest of your system, for example with `paru`.
+- **AUR:** update it with the rest of your system, for example with `yay`.
 - **Nix:** run `nix profile upgrade cyclorama`. If it's in your NixOS configuration, update your flake and rebuild.
 - **Download:** do the same steps again with the new file.
 - **From source:** run `git pull` and `cargo install --path .` in the `cyclorama` folder you cloned.

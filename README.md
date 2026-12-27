@@ -1,6 +1,6 @@
 # Cyclorama
 
-Cyclorama is an animated wallpaper for Wayland. It makes water flow, lamps flicker and clouds drift in a pixel art picture by changing only its colors. This is called color cycling. It comes with ten wallpapers, and you can make your own from a picture you like.
+Cyclorama is an ultralight animated wallpaper for Wayland, with a TUI (a list in your terminal) to choose from. It makes water flow, lamps flicker and clouds drift in a pixel art picture by changing only its colors. This is called color cycling. It comes with ten wallpapers, and you can make your own from a picture you like.
 
 ![A red cabin by a lake at sunset in autumn, with a flowing waterfall, rippling water and smoke from the chimney](examples/preview.gif)
 
@@ -8,18 +8,18 @@ Inspired by Mark Ferrari's color cycling art. The example pictures were made wit
 
 ## Why not just use a GIF?
 
-A GIF is a stack of pictures shown one after another, so every extra second makes the file bigger. A Cyclorama wallpaper is one single picture. Each pixel has a number that points to a color in a short list, like paint by numbers. To make the water flow, Cyclorama changes the colors in the list and never touches the numbers. That's what makes it incredibly lightweight: on one screen it uses about 8 to 25 MB of memory depending on settings, and less than 1% of one processor core.
+A GIF stores a whole stack of pictures. A Cyclorama wallpaper is one single picture. Each pixel has a number that points to a color in a short list, like paint by numbers. To make the water flow, Cyclorama changes the colors in the list and never touches the numbers. That's what makes it incredibly lightweight compared to a GIF. On one screen it uses about 8 to 25 MB of memory depending on settings, and less than 1% of one processor core.
 
 ## Install
 
 You need a Wayland desktop that supports layer shell. Cyclorama is tested on Umbriel, niri, Sway, Hyprland and KDE Plasma. It doesn't work on GNOME.
 
-### On Arch Linux and CachyOS
+### On Arch-based distributions
 
-Install it from the AUR, for example with `paru`:
+Install it from the AUR, for example with `yay`:
 
 ```bash
-paru -S cyclorama
+yay -S cyclorama
 ```
 
 ### With Nix
@@ -60,7 +60,7 @@ cargo install --path .
 
 ## Get started
 
-1. Open the list of wallpapers:
+1. Open the list of wallpapers in the TUI:
 
    ```bash
    cyclorama

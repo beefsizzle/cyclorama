@@ -1,0 +1,109 @@
+# Cyclorama guide
+
+This guide is for when Cyclorama is installed. If it isn't yet, start with the [README](../README.md).
+
+## Use the list
+
+Open it with `cyclorama`. The preview shows how each wallpaper moves.
+
+- Choose a wallpaper with the arrow keys and press Enter to set it.
+- Press `s` to stop the wallpaper.
+- Press `q` to close the list. The wallpaper stays on your screen.
+
+The preview is sharp in terminals that can show pictures, such as Ghostty and Kitty. Other terminals show large blocks instead. The wallpaper itself is always sharp.
+
+## Make your own wallpaper
+
+You need a picture and an AI chatbot that can read images. Gemini and ChatGPT have both worked.
+
+Pixel art with water, fire, smoke or lights works best. Only colors change, so a boat or a bird stays where it is. To practice first, use a picture from [`examples/originals`](../examples/originals).
+
+1. Open the list and press `n`.
+2. Choose your picture and press Enter. You see the ones in the folder you're in and in your Pictures and Downloads folders. To look in another folder, press `f`. You can also drop a picture on the window.
+3. Press `g` to copy the picture, and paste it in the chat. It now has a grid, which helps the chatbot find its way around.
+4. Press `p` to copy the prompt, which tells the chatbot what to do. Paste it in the same message and send it.
+5. Copy the chatbot's whole answer and paste it in Cyclorama, usually with Ctrl+Shift+V. The preview now shows your wallpaper.
+6. Press `m` to see which parts move. Each part gets its own color, and the rest turns gray. Press `m` again to go back.
+7. Press Enter, type a name and press Enter again to save it.
+
+**To copy the picture,** Cyclorama needs `wl-clipboard`. Without it, upload the file that Cyclorama shows you.
+
+**If the answer has a mistake,** press `c` to copy a message about it. Paste the message in the chat, and paste the new answer in Cyclorama.
+
+**If you want something to look different,** tell the chatbot what, such as "make the smoke slower". Then paste its new answer in Cyclorama.
+
+**To change a wallpaper later,** choose it in the list and press `r`. Follow the same steps, and write what you want to change below the prompt. This works if the wallpaper's original picture and recipe are saved, as they are for the examples and for those you make in the list.
+
+## Change the settings
+
+Choose a wallpaper in the list and press `e`. Change a setting with the left and right arrow keys. If the wallpaper is on your screen, it changes right away. Press `u` to undo all your changes.
+
+| Setting | What it does |
+|---|---|
+| `scale` | `cover` fills the screen, `contain` shows the whole picture, `integer` keeps every pixel the same size, `stretch` ignores the shape of the picture |
+| `background` | The color around the picture in `contain` and `integer` |
+| `fps` | Frames per second. A lower number saves power, but the motion is less smooth |
+| `blend` | On for smooth color changes, off for steps |
+| `crisp` | On for sharper pixels, off for a softer look and less memory |
+| Speed of each part | How fast that part moves. 0 keeps it still |
+
+## Where your files are
+
+Your wallpapers are in `~/.local/share/cyclorama`. The examples are added the first time you open the list. If you delete one, it stays away.
+
+A wallpaper is a `.png` picture and a `.toml` file with the same name, which has the settings. The original pictures are in `originals`, and the chatbot's answers are in `recipes`.
+
+The list also shows the wallpapers in the folder you're in and in the folder of your last wallpaper.
+
+## Update
+
+- **AUR:** update it with the rest of your system, for example with `paru`.
+- **Nix:** run `nix profile upgrade cyclorama`. If it's in your NixOS configuration, update your flake and rebuild.
+- **Download:** do the same steps again with the new file.
+- **From source:** run `git pull` and `cargo install --path .` in the `cyclorama` folder you cloned.
+
+Then open the list, press `s` to stop the old version, and press Enter to start your wallpaper in the new one.
+
+## Add it to your NixOS configuration
+
+Add `github:beefsizzle/cyclorama` to the inputs of your flake, and `cyclorama.packages.${pkgs.stdenv.hostPlatform.system}.default` to your packages.
+
+## Do it without the list
+
+**Set a wallpaper.** Press Ctrl+C to stop it. To change it, run the command again with another picture:
+
+```bash
+cyclorama run picture.png
+```
+
+**Use a different wallpaper on each screen.** Run one command for each screen, with the screen's name. If the name is wrong, Cyclorama tells you which screens there are. It doesn't remember these wallpapers. To start them with your desktop, put each command in your autostart, with the full paths of the program and the picture:
+
+```bash
+cyclorama run picture.png --output DP-1
+```
+
+**Make a wallpaper.** Follow the steps in [`prompts/convert_wallpaper.md`](../prompts/convert_wallpaper.md).
+
+**Load settings you changed in a text editor.** If there's a mistake in the file, the list shows where:
+
+```bash
+pkill -USR1 cyclorama
+```
+
+**Open an older format.** Cyclorama can show Deluxe Paint pictures (`.lbm`, `.bbm`, `.iff`) and CanvasCycle files (`.json`). To change their settings, convert them first:
+
+```bash
+cyclorama convert picture.lbm -o wallpaper
+```
+
+## Memory, processor and battery
+
+Cyclorama uses about 15 to 25 MB of memory on one screen and 25 to 40 MB on two. It depends on the size of the picture and on your compositor. To use less, turn off `crisp`. It then takes 9 to 12 MB on one screen.
+
+For comparison, the Fall Cabin used 16 MB on one 2560 x 1440 screen. As an 8-second GIF, the same scene used 37 to 125 MB in `awww`, depending on the size of the GIF, and 213 MB in `mpvpaper`.
+
+Cyclorama uses less than 1% of one processor core. Your compositor also has to redraw the screen, and that takes a little more, but only when it's visible. On Umbriel it took 1% of one core on a fast desktop and a little more on an old laptop. 
+
+To save power, choose a lower `fps`. With 10 instead of 20, this cuts the work in half.
+
+On Umbriel, niri and Sway, the wallpaper also rests while a fullscreen window covers it.

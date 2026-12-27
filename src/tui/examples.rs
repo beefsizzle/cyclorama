@@ -32,6 +32,7 @@ const EXAMPLES: &[Example] = examples! {
     "aurora" "Aurora",
     "coastal_bridge" "Coastal Bridge",
     "desert_oasis" "Desert Oasis",
+    "fall_cabin" "Fall Cabin",
     "jungle_ruins" "Jungle Ruins",
     "lava_cave" "Lava Cave",
     "neon_street" "Neon Street",

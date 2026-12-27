@@ -1,0 +1,157 @@
+version = 1
+fps = 20
+blend = true
+scale = "cover"
+crisp = true
+background = [
+    0,
+    0,
+    0,
+]
+
+[[cycles]]
+name = "lake_deep"
+low = 138
+high = 143
+rate = 1.4
+mode = "sine"
+
+[[cycles]]
+name = "lake_middle"
+low = 144
+high = 149
+rate = 1.4
+mode = "sine"
+
+[[cycles]]
+name = "lake_light"
+low = 150
+high = 155
+rate = 1.4
+mode = "sine"
+
+[[cycles]]
+name = "lake_blue"
+low = 156
+high = 161
+rate = 1.4
+mode = "sine"
+
+[[cycles]]
+name = "lake_pink"
+low = 162
+high = 167
+rate = 1.4
+mode = "sine"
+
+[[cycles]]
+name = "lake_peach"
+low = 168
+high = 173
+rate = 1.4
+mode = "sine"
+
+[[cycles]]
+name = "sun_glow"
+low = 174
+high = 179
+rate = 1.6
+mode = "sine"
+
+[[cycles]]
+name = "sun_glitter"
+low = 180
+high = 185
+rate = 1.8
+mode = "sine"
+
+[[cycles]]
+name = "rings"
+low = 186
+high = 191
+rate = 2.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_shade"
+low = 192
+high = 197
+rate = 4.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_water"
+low = 198
+high = 203
+rate = 4.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_light"
+low = 204
+high = 209
+rate = 4.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_white"
+low = 210
+high = 215
+rate = 4.0
+mode = "forward"
+
+[[cycles]]
+name = "foam"
+low = 216
+high = 221
+rate = 2.2
+mode = "sine"
+
+[[cycles]]
+name = "smoke"
+low = 222
+high = 227
+rate = 1.4
+mode = "forward"
+
+[[cycles]]
+name = "smoke_dense"
+low = 228
+high = 233
+rate = 1.4
+mode = "forward"
+
+[[cycles]]
+name = "smoke_bright"
+low = 234
+high = 239
+rate = 1.4
+mode = "forward"
+
+[[cycles]]
+name = "window_orange"
+low = 240
+high = 243
+rate = 1.8
+mode = "pingpong"
+
+[[cycles]]
+name = "window_yellow"
+low = 244
+high = 247
+rate = 1.8
+mode = "pingpong"
+
+[[cycles]]
+name = "window_bright"
+low = 248
+high = 251
+rate = 1.8
+mode = "pingpong"
+
+[[cycles]]
+name = "window_mirror"
+low = 252
+high = 255
+rate = 1.4
+mode = "sine"

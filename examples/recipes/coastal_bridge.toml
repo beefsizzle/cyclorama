@@ -1,4 +1,4 @@
-# Color-cycling recipe for the coastal bridge, the picture at the top of the README.
+# Color-cycling recipe for the coastal bridge.
 # Bake with:
 #   cyclorama bake examples/originals/coastal_bridge.jpg examples/recipes/coastal_bridge.toml -o examples/coastal_bridge
 #

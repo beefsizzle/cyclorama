@@ -1,4 +1,4 @@
-# Color-cycling recipe for the fall cabin.
+# Color-cycling recipe for the fall cabin, the picture at the top of the README.
 # Bake with:
 #   cyclorama bake examples/originals/fall_cabin.jpg examples/recipes/fall_cabin.toml -o examples/fall_cabin
 #

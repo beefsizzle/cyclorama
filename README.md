@@ -2,7 +2,7 @@
 
 Cyclorama is an animated wallpaper for Wayland. It makes water flow, lamps flicker and clouds drift in a pixel art picture by changing only its colors. This is called color cycling. You can use your own pictures, too.
 
-![A stone bridge by the sea at sunset, with a flowing waterfall and flickering lamps](examples/preview.gif)
+![A red cabin by a lake at sunset in autumn, with a flowing waterfall, rippling water and smoke from the chimney](examples/preview.gif)
 
 Inspired by Mark Ferrari's color cycling art. The example pictures were made with Nano Banana.
 

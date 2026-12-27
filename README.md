@@ -12,22 +12,19 @@ A GIF is a stack of pictures shown one after another, so every extra second make
 
 ## Install
 
-You need:
+You need a Wayland desktop that supports layer shell. Cyclorama is tested on Umbriel, niri, Sway, Hyprland and KDE Plasma. It doesn't work on GNOME.
 
-- A Wayland desktop that supports layer shell. Cyclorama is tested on Umbriel, niri, Sway, Hyprland and KDE Plasma. It doesn't work on GNOME.
-- [Rust](https://rustup.rs), to build the program.
+### On Arch Linux and CachyOS
 
-Run these commands:
+Install it from the AUR, for example with `paru`:
 
 ```bash
-git clone https://github.com/beefsizzle/cyclorama.git
-cd cyclorama
-cargo install --path .
+paru -S cyclorama
 ```
 
 ### With Nix
 
-If you use Nix with flakes, you don't need Rust. This tries Cyclorama without installing it:
+If you use Nix with flakes, this tries Cyclorama without installing it:
 
 ```bash
 nix run github:beefsizzle/cyclorama
@@ -41,6 +38,26 @@ nix profile add github:beefsizzle/cyclorama
 
 On NixOS, you can add it to your configuration instead. Add `github:beefsizzle/cyclorama` to the inputs of your flake, and `cyclorama.packages.${pkgs.stdenv.hostPlatform.system}.default` to your packages.
 
+### On other distributions
+
+1. Download the `.tar.gz` file from the [latest release](https://github.com/beefsizzle/cyclorama/releases/latest). It's for computers with an Intel or AMD processor.
+2. Run these commands in the folder you downloaded it to:
+
+   ```bash
+   tar -xzf cyclorama-*-x86_64-linux.tar.gz
+   install -D cyclorama-*-x86_64-linux/cyclorama ~/.local/bin/cyclorama
+   ```
+
+### From source
+
+You need [Rust](https://rustup.rs). Run these commands:
+
+```bash
+git clone https://github.com/beefsizzle/cyclorama.git
+cd cyclorama
+cargo install --path .
+```
+
 ## Choose a wallpaper
 
 1. Open the list:
@@ -49,7 +66,7 @@ On NixOS, you can add it to your configuration instead. Add `github:beefsizzle/c
    cyclorama
    ```
 
-   If your terminal can't find the program, use `~/.cargo/bin/cyclorama`.
+   If your terminal can't find the program, use `~/.local/bin/cyclorama` if you downloaded it, or `~/.cargo/bin/cyclorama` if you built it from source.
 
 2. Choose a wallpaper with the arrow keys. The preview shows how it moves.
 3. Press Enter to set it.
@@ -66,16 +83,16 @@ The preview is sharp in terminals that can show pictures, such as Ghostty and Ki
 Add this command to your compositor's autostart. It brings back your last wallpaper:
 
 ```bash
-~/.cargo/bin/cyclorama run
+cyclorama run
 ```
 
-If you installed it with Nix, use `cyclorama run`.
+If you downloaded it or built it from source, use the full path here too, such as `~/.local/bin/cyclorama run`.
 
 ## Make your own wallpaper
 
 You need a picture and an AI chatbot that can read images. Gemini and ChatGPT have both worked.
 
-Pixel art with water, fire, smoke or lights works best. Only colors change, so a boat or a bird stays where it is. To practice first, use a picture from `examples/originals`.
+Pixel art with water, fire, smoke or lights works best. Only colors change, so a boat or a bird stays where it is. To practice first, use a picture from [`examples/originals`](examples/originals).
 
 1. Open the list and press `n`.
 2. Choose your picture and press Enter. You see the ones in the folder you're in and in your Pictures and Downloads folders. To look in another folder, press `f`. You can also drop a picture on the window.
@@ -116,18 +133,10 @@ The list also shows the wallpapers in the folder you're in and in the folder of 
 
 ## Update
 
-Run these commands in the `cyclorama` folder you cloned:
-
-```bash
-git pull
-cargo install --path .
-```
-
-If you installed it with `nix profile`, run this instead:
-
-```bash
-nix profile upgrade cyclorama
-```
+- **AUR:** update it with the rest of your system, for example with `paru`.
+- **Nix:** run `nix profile upgrade cyclorama`. If it's in your NixOS configuration, update your flake and rebuild.
+- **Download:** do the same steps again with the new file.
+- **From source:** run `git pull` and `cargo install --path .` in the `cyclorama` folder you cloned.
 
 Then open the list, press `s` to stop the old version, and press Enter to start your wallpaper in the new one.
 
@@ -136,13 +145,13 @@ Then open the list, press `s` to stop the old version, and press Enter to start 
 **Set a wallpaper.** Press Ctrl+C to stop it. To change it, run the command again with another picture:
 
 ```bash
-cyclorama run examples/fall_cabin.png
+cyclorama run picture.png
 ```
 
 **Use a different wallpaper on each screen.** Run one command for each screen, with the screen's name. If the name is wrong, Cyclorama tells you which screens there are. It doesn't remember these wallpapers. To start them with your desktop, put each command in your autostart, with the full paths of the program and the picture:
 
 ```bash
-cyclorama run examples/fall_cabin.png --output DP-1
+cyclorama run picture.png --output DP-1
 ```
 
 **Make a wallpaper.** Follow the steps in [`prompts/convert_wallpaper.md`](prompts/convert_wallpaper.md).

@@ -40,9 +40,12 @@ To do it by hand:
 > | Lava: dark red, orange, yellow | 0.25 | 0.45 | 0.68 |
 > | Fire: red, orange, yellow | 0.30 | 0.62 | 0.78 |
 > | Paper lantern: red, orange, yellow | 0.35 | 0.58 | 0.76 |
-> | Smoke, steam | 0.28 | 0.42 | 0.54 |
+> | Steam, thick smoke | 0.28 | 0.42 | 0.54 |
+> | Smoke from a chimney | none | 0.50 | 0.62 |
 >
 > As the later zone wins, each one keeps only its own tone, and the light and shade of the painting stay. Without this, a lantern loses its glow and a campfire its flame. Only small, even things, such as a window or a lamp glass, can do with one zone.
+>
+> Smoke from a chimney is thin, so it has only the two lighter tones. A darker one would catch the hills or trees behind it, and the wisp becomes a thick, solid worm.
 >
 > **Never mix colors in one zone**, as pink and turquoise together become grey. Give each color its own zone with its own `hue_range`:
 > - Neon signs: one zone per *color*, not one per sign. Pink and turquoise can each use one large `rect` over all the signs, with `min_luma = 0.45` and `min_sat = 0.5`, so that only the glowing tubes pass. Outline orange and yellow signs closely, or lamps and lit windows get caught too.
@@ -54,12 +57,15 @@ To do it by hand:
 >
 > The edge of a zone is sharp. If an outline cuts straight through water, light or sky, you see the cut. Let it follow an edge in the picture, or let it go well past the thing, so that the filter decides where it ends.
 >
+> Water that reaches a far shore starts just *below* the shoreline, by about 0.01. If the outline starts above it, a dark line shows along the shore.
+>
 > **4. Set the filter.** It removes what the outline can't, such as branches and dark rock between the strands.
 > - Luma is brightness: 0.0 black, 0.15 dark rock, 0.3 deep water, 0.45 clear blue or green, 0.6 orange, 0.8 yellow, 0.95 white foam. Pictures at dusk or night are darker than they feel, so set the lowest tone low.
 > - Hue in degrees: 0 red, 30 orange, 55 yellow, 120 green, 180 turquoise, 220 blue, 280 violet, 330 pink. `[340, 45]` goes through red.
 > - Grey and white have no real hue and count as red. Don't use `hue_range` for white foam or grey smoke. When you look for red or orange, add `min_sat = 0.25`.
 > - Water takes its color from the sky. At sunset it is partly violet and pink, so use a wide range such as `[150, 330]`.
 > - For the lightest tone, `min_luma` alone is often enough.
+> - Foam where water lands is one zone with `min_luma = 0.84` (0.76 in a dark picture), so that only the brightest parts sparkle. With a lower limit it becomes a checkered white patch that covers the falls and the ripples.
 > - The glitter of the sun on water needs `min_luma = 0.75`, or the whole patch of light moves instead of the glitter.
 >
 > **5. Choose the motion** from this table. Change the values only for a reason.
@@ -71,7 +77,7 @@ To do it by hand:
 > | Sea, lake, river, per tone | `water_shimmer` | `sine` | 9 far away, 12 close | 0.4 | 0.4 | 0.8 | 8 | 1.75 |
 > | Reflection of a lamp or the sun | `water_shimmer` | `sine` | 7 | 0.35 | 0.4 | 0.9 | 6 | 1.8 |
 > | Lava river, per tone | `flow_down` | `forward` | 24 | 0.5 | 0.5 | 0.8 | 8 | 2 |
-> | Foam and spray where water lands | `twinkle` | `sine` | 9 | 0.5 | 0.8 | 0.45 | 8 | 2.5 |
+> | Foam and spray where water lands | `twinkle` | `sine` | 9 | 0.5 | 0.8 | 0.8 | 8 | 2.5 |
 > | Smoke, steam, per tone | `flow_up` | `forward` | 26 | 0.3 | 0.4 | 0.75 | 8 | 2 |
 > | Mist, clouds | `flow_right` or `flow_left` | `forward` | 38 | 0.3 | 0.4 | 0.45 | 12 | 1.5 |
 > | Window, small lamp, candle | `flicker` | `pingpong` | 8 | 0.3 | 0.6 | 0.5 | 6 | 2.5 |

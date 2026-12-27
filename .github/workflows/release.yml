@@ -1,0 +1,63 @@
+# Builds the program for a new version and puts it in a draft release.
+#
+# To release: set the version in Cargo.toml, commit it and push a tag such as v0.1.0. Then read the
+# draft on GitHub and publish it. Started by hand, it only builds, to see if everything works.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # Runs on any distribution, as it needs no libraries from the system.
+  TARGET: x86_64-unknown-linux-musl
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compare the tag with the version
+        if: github.ref_type == 'tag'
+        run: grep -qxF "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add "$TARGET"
+
+      - name: Test
+        run: cargo test --locked --target "$TARGET"
+
+      - name: Build
+        run: cargo build --release --locked --target "$TARGET"
+
+      - name: Pack
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
+          name="cyclorama-$version-x86_64-linux"
+          mkdir -p "dist/$name"
+          cp "target/$TARGET/release/cyclorama" LICENSE "dist/$name"
+          cd dist
+          tar -czf "$name.tar.gz" --owner=0 --group=0 "$name"
+          sha256sum "$name.tar.gz" > "$name.tar.gz.sha256"
+          rm -r "$name"
+
+      - name: Keep the result of a trial
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: cyclorama
+          path: dist
+
+      - name: Make a draft release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

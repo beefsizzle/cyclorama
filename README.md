@@ -25,6 +25,22 @@ cd cyclorama
 cargo install --path .
 ```
 
+### With Nix
+
+If you use Nix with flakes, you don't need Rust. This tries Cyclorama without installing it:
+
+```bash
+nix run github:beefsizzle/cyclorama
+```
+
+This installs it:
+
+```bash
+nix profile add github:beefsizzle/cyclorama
+```
+
+On NixOS, you can add it to your configuration instead. Add `github:beefsizzle/cyclorama` to the inputs of your flake, and `cyclorama.packages.${pkgs.stdenv.hostPlatform.system}.default` to your packages.
+
 ## Choose a wallpaper
 
 1. Open the list:
@@ -52,6 +68,8 @@ Add this command to your compositor's autostart. It brings back your last wallpa
 ```bash
 ~/.cargo/bin/cyclorama run
 ```
+
+If you installed it with Nix, use `cyclorama run`.
 
 ## Make your own wallpaper
 
@@ -103,6 +121,12 @@ Run these commands in the `cyclorama` folder you cloned:
 ```bash
 git pull
 cargo install --path .
+```
+
+If you installed it with `nix profile`, run this instead:
+
+```bash
+nix profile upgrade cyclorama
 ```
 
 Then open the list, press `s` to stop the old version, and press Enter to start your wallpaper in the new one.

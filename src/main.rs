@@ -1,5 +1,6 @@
 #[cfg(feature = "tui")]
 use std::io::IsTerminal;
+use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::process;
 
@@ -16,6 +17,16 @@ use cyclorama::{
 
 #[cfg(feature = "tui")]
 mod tui;
+
+/// Like `println!`, but goes on when nobody reads the rest, as in `cyclorama info x.png | head -1`.
+macro_rules! say {
+    ($($text:tt)*) => {
+        match writeln!(io::stdout(), $($text)*) {
+            Err(e) if e.kind() != io::ErrorKind::BrokenPipe => panic!("can't print: {e}"),
+            _ => {}
+        }
+    };
+}
 
 /// Without a command, `cyclorama` opens a list of your wallpapers.
 #[derive(Parser, Debug)]
@@ -261,7 +272,7 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
                 if let Some(socket) = &control_socket {
                     let request = Request::Show(wallpaper.clone(), overrides.clone());
                     if control::send(socket, &request)? != Answer::NotRunning {
-                        println!(
+                        say!(
                             "The running wallpaper now shows {}",
                             wallpaper.image.display()
                         );
@@ -297,7 +308,7 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
             if let Some(stem) = out {
                 let (png_path, toml_path) = scene_files(&stem);
                 scene.save(&png_path, &toml_path)?;
-                println!(
+                say!(
                     "Saved demo scene to {} and {}",
                     png_path.display(),
                     toml_path.display()
@@ -308,7 +319,7 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
             #[cfg(feature = "bake")]
             if let Some(gif_path) = preview {
                 cyclorama::bake::export_preview_gif(&scene, &gif_path, 3.0)?;
-                println!("Saved preview GIF to {}", gif_path.display());
+                say!("Saved preview GIF to {}", gif_path.display());
                 did_file_output = true;
             }
 
@@ -349,7 +360,7 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
             scene.save(&png_path, &toml_path)?;
 
             let renderer = DirtyRenderer::new(&scene, 1);
-            println!(
+            say!(
                 "Baked {}x{} scene ({} palette colors, {} cycles, {:.1}% animated pixels)",
                 scene.width,
                 scene.height,
@@ -357,8 +368,8 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
                 scene.config.cycles.len(),
                 renderer.animated_ratio() * 100.0
             );
-            println!("  PNG:  {}", png_path.display());
-            println!("  TOML: {}", toml_path.display());
+            say!("  PNG:  {}", png_path.display());
+            say!("  TOML: {}", toml_path.display());
             for zone in scene.unused_cycles() {
                 eprintln!(
                     "cyclorama: warning: zone '{}' moves nothing. Either no pixels match its shape and filter, or a later zone covers them.",
@@ -368,7 +379,7 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
 
             if let Some(gif_path) = preview {
                 cyclorama::bake::export_preview_gif(&scene, &gif_path, preview_secs)?;
-                println!("  GIF:  {}", gif_path.display());
+                say!("  GIF:  {}", gif_path.display());
             }
             Ok(())
         }
@@ -384,7 +395,7 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
             });
             protect_inputs(&[&input], &[&out_path])?;
             cyclorama::bake::grid::write_grid_overlay(&input, &out_path)?;
-            println!("Wrote 0.0–1.0 coordinate grid to {}", out_path.display());
+            say!("Wrote 0.0–1.0 coordinate grid to {}", out_path.display());
             Ok(())
         }
 
@@ -407,7 +418,7 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
             scene.save(&png_path, &toml_path)?;
 
             let renderer = DirtyRenderer::new(&scene, 1);
-            println!(
+            say!(
                 "Converted {} ({}x{}, {} palette colors, {} cycles, {:.1}% animated pixels)",
                 input.display(),
                 scene.width,
@@ -416,13 +427,13 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
                 scene.config.cycles.len(),
                 renderer.animated_ratio() * 100.0
             );
-            println!("  PNG:  {}", png_path.display());
-            println!("  TOML: {}", toml_path.display());
+            say!("  PNG:  {}", png_path.display());
+            say!("  TOML: {}", toml_path.display());
 
             #[cfg(feature = "bake")]
             if let Some(gif_path) = preview {
                 cyclorama::bake::export_preview_gif(&scene, &gif_path, preview_secs)?;
-                println!("  GIF:  {}", gif_path.display());
+                say!("  GIF:  {}", gif_path.display());
             }
             Ok(())
         }
@@ -430,20 +441,20 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
         Command::Info { image, config } => {
             let scene = Scene::load(&image, config.as_deref())?;
             let renderer = DirtyRenderer::new(&scene, 1);
-            println!("Scene: {} ({}x{})", image.display(), scene.width, scene.height);
-            println!("  Palette entries: {}", scene.palette_len);
-            println!(
+            say!("Scene: {} ({}x{})", image.display(), scene.width, scene.height);
+            say!("  Palette entries: {}", scene.palette_len);
+            say!(
                 "  Config: fps={} blend={} scale={:?} crisp={}",
                 scene.config.fps, scene.config.blend, scene.config.scale, scene.config.crisp
             );
-            println!(
+            say!(
                 "  Animated pixels: {} ({:.1}%), damage rects: {}",
                 renderer.animated_pixel_count(),
                 renderer.animated_ratio() * 100.0,
                 renderer.damage_rects().len()
             );
             for c in &scene.config.cycles {
-                println!(
+                say!(
                     "  Cycle '{}': {}..={} ({} colors) rate={:.2}/s mode={:?}",
                     c.name,
                     c.low,

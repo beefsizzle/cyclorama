@@ -124,3 +124,7 @@ It uses less than 1% of one processor core. On Umbriel, niri and Sway it also re
 ## License
 
 [MIT](LICENSE)
+
+## LLM usage
+
+cyclorama is written with the help of an LLM, through a harness. Every change is built, reviewed and used every day on an Intel/Nvidia laptop and an all-AMD desktop before it ships.

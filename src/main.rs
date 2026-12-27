@@ -180,6 +180,22 @@ fn protect_inputs(inputs: &[&Path], outputs: &[&Path]) -> cyclorama::Result<()> 
     Ok(())
 }
 
+/// The files for the name `out`, which may already end in `.png` or `.toml`.
+fn scene_files(out: &Path) -> (PathBuf, PathBuf) {
+    let ends_in = |e: &str| out.extension().is_some_and(|x| x.eq_ignore_ascii_case(e));
+    let stem = match ends_in("png") || ends_in("toml") {
+        true => out.with_extension(""),
+        false => out.into(),
+    };
+    // Not `with_extension`, which would cut a name like "lake 1.5" short.
+    let file = |extension: &str| {
+        let mut name = stem.clone().into_os_string();
+        name.push(extension);
+        PathBuf::from(name)
+    };
+    (file(".png"), file(".toml"))
+}
+
 fn dispatch(cli: Cli) -> cyclorama::Result<()> {
     let Some(command) = cli.command else {
         #[cfg(feature = "tui")]
@@ -282,8 +298,7 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
             let mut did_file_output = false;
 
             if let Some(stem) = out {
-                let png_path = stem.with_extension("png");
-                let toml_path = stem.with_extension("toml");
+                let (png_path, toml_path) = scene_files(&stem);
                 scene.save(&png_path, &toml_path)?;
                 println!(
                     "Saved demo scene to {} and {}",
@@ -328,8 +343,7 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
             preview,
             preview_secs,
         } => {
-            let png_path = out.with_extension("png");
-            let toml_path = out.with_extension("toml");
+            let (png_path, toml_path) = scene_files(&out);
             let mut outputs = vec![png_path.as_path(), toml_path.as_path()];
             outputs.extend(preview.as_deref());
             protect_inputs(&[&input, &recipe], &outputs)?;
@@ -385,8 +399,7 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
             #[cfg(feature = "bake")]
             preview_secs,
         } => {
-            let png_path = out.with_extension("png");
-            let toml_path = out.with_extension("toml");
+            let (png_path, toml_path) = scene_files(&out);
             #[allow(unused_mut)]
             let mut outputs = vec![png_path.as_path(), toml_path.as_path()];
             #[cfg(feature = "bake")]
@@ -467,5 +480,18 @@ mod tests {
         assert!(protect_inputs(&[&input], &[&dir.join("./wall.png")]).is_err());
 
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_dot_in_the_name_stays() {
+        let files = |out| scene_files(Path::new(out));
+        let expect = |png: &str, toml: &str| (PathBuf::from(png), PathBuf::from(toml));
+        assert_eq!(files("a/lake"), expect("a/lake.png", "a/lake.toml"));
+        assert_eq!(files("a/lake 1.5"), expect("a/lake 1.5.png", "a/lake 1.5.toml"));
+        assert_eq!(files("lake 1.5.png"), expect("lake 1.5.png", "lake 1.5.toml"));
+        assert_eq!(files("lake.TOML"), expect("lake.png", "lake.toml"));
+        // The settings are found again.
+        let (png, toml) = files("lake 1.5");
+        assert_eq!(Scene::sidecar_path_for(&png), toml);
     }
 }

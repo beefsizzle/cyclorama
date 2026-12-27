@@ -105,6 +105,8 @@ If you used a text editor, load the changes afterwards:
 pkill -USR1 cyclorama
 ```
 
+If the wallpaper doesn't change, choose it in the list. If there is a mistake in the file, the list shows where.
+
 ## Open older formats
 
 Cyclorama also opens Deluxe Paint pictures (`.lbm`, `.bbm`, `.iff`) and CanvasCycle files (`.json`). To change their settings, convert them first:

@@ -56,7 +56,7 @@ pub fn run_wayland(mut scene: Scene, opts: RunOptions) -> Result<()> {
 
     let conn = Connection::connect_to_env()
         .map_err(|e| Error::Wayland(format!("failed to connect to Wayland display: {e}")))?;
-    let (globals, event_queue) = registry_queue_init(&conn)
+    let (globals, mut event_queue) = registry_queue_init(&conn)
         .map_err(|e| Error::Wayland(format!("registry init failed: {e}")))?;
     let qh = event_queue.handle();
 
@@ -79,10 +79,6 @@ pub fn run_wayland(mut scene: Scene, opts: RunOptions) -> Result<()> {
     let mut event_loop: EventLoop<AppState> = EventLoop::try_new()
         .map_err(|e| Error::Wayland(format!("failed to create calloop event loop: {e}")))?;
     let loop_handle = event_loop.handle();
-
-    WaylandSource::new(conn, event_queue)
-        .insert(loop_handle.clone())
-        .map_err(|e| Error::Wayland(format!("failed to register Wayland source: {e}")))?;
 
     // Register SIGINT / SIGTERM for graceful exit and SIGUSR1 to load the wallpaper again.
     let signals = Signals::new(&[Signal::SIGINT, Signal::SIGTERM, Signal::SIGUSR1])
@@ -136,7 +132,7 @@ pub fn run_wayland(mut scene: Scene, opts: RunOptions) -> Result<()> {
         shm,
         viewporter,
         qh: qh.clone(),
-        loop_handle,
+        loop_handle: loop_handle.clone(),
         scene,
         opts,
         stepper,
@@ -146,7 +142,23 @@ pub fn run_wayland(mut scene: Scene, opts: RunOptions) -> Result<()> {
         exit: false,
     };
 
-    // Initial roundtrip populates wl_outputs and creates background surfaces.
+    if let Some(name) = state.opts.output_filter.clone() {
+        // The first one tells which screens there are, the second one what they're called.
+        for _ in 0..2 {
+            event_queue
+                .roundtrip(&mut state)
+                .map_err(|e| Error::Wayland(format!("failed to look for the screens: {e}")))?;
+        }
+        if state.surfaces.is_empty() {
+            eprintln!("cyclorama: {}", state.missing_screen(&name));
+        }
+    }
+
+    WaylandSource::new(conn, event_queue)
+        .insert(loop_handle)
+        .map_err(|e| Error::Wayland(format!("failed to register Wayland source: {e}")))?;
+
+    // The first events tell about the outputs, which creates the background surfaces.
     while !state.exit {
         event_loop
             .dispatch(None, &mut state)
@@ -541,6 +553,19 @@ impl AppState {
             }
         }
         self.schedule_next_tick();
+    }
+
+    /// What to say if there's no screen called `name`. It may still be connected later.
+    fn missing_screen(&self, name: &str) -> String {
+        let outputs = self.output_state.outputs();
+        let mut names: Vec<_> =
+            outputs.filter_map(|output| self.output_state.info(&output)?.name).collect();
+        names.sort();
+        let others = match names.is_empty() {
+            true => "No screen is connected.".into(),
+            false => format!("Connected: {}.", names.join(", ")),
+        };
+        format!("there is no screen called {name}, so the wallpaper waits for it. {others}")
     }
 
     fn create_surface_for_output(&mut self, output: wl_output::WlOutput) {

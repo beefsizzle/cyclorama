@@ -39,6 +39,7 @@ pub enum CycleMode {
 
 /// A contiguous range of palette indices that animates together.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ColorCycle {
     #[serde(default)]
     pub name: String,
@@ -81,6 +82,7 @@ impl ColorCycle {
 
 /// Sidecar configuration stored in `<scene>.toml`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct SceneConfig {
     #[serde(default = "default_version")]
     pub version: u32,
@@ -457,6 +459,13 @@ mod tests {
         // What the command line didn't set still comes from the file.
         assert_eq!(config.scale, ScaleMode::Contain);
         assert!(config.blend);
+    }
+
+    #[test]
+    fn a_misspelled_setting_is_an_error() {
+        for text in ["crips = true", "[[cycles]]\nlow = 1\nhigh = 2\nrtae = 3"] {
+            assert!(SceneConfig::from_toml_str(text).is_err());
+        }
     }
 
     #[test]

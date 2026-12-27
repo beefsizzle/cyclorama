@@ -1,0 +1,129 @@
+version = 1
+fps = 20
+blend = true
+scale = "cover"
+crisp = true
+background = [
+    0,
+    0,
+    0,
+]
+
+[[cycles]]
+name = "river_left_dark"
+low = 152
+high = 157
+rate = 3.0
+mode = "forward"
+
+[[cycles]]
+name = "river_left_red"
+low = 158
+high = 163
+rate = 3.0
+mode = "forward"
+
+[[cycles]]
+name = "river_left_orange"
+low = 164
+high = 169
+rate = 3.0
+mode = "forward"
+
+[[cycles]]
+name = "river_left_gold"
+low = 170
+high = 175
+rate = 3.0
+mode = "forward"
+
+[[cycles]]
+name = "river_left_yellow"
+low = 176
+high = 181
+rate = 3.0
+mode = "forward"
+
+[[cycles]]
+name = "river_right_dark"
+low = 182
+high = 187
+rate = 3.0
+mode = "forward"
+
+[[cycles]]
+name = "river_right_red"
+low = 188
+high = 193
+rate = 3.0
+mode = "forward"
+
+[[cycles]]
+name = "river_right_orange"
+low = 194
+high = 199
+rate = 3.0
+mode = "forward"
+
+[[cycles]]
+name = "river_right_gold"
+low = 200
+high = 205
+rate = 3.0
+mode = "forward"
+
+[[cycles]]
+name = "river_right_yellow"
+low = 206
+high = 211
+rate = 3.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_dark"
+low = 212
+high = 217
+rate = 5.5
+mode = "forward"
+
+[[cycles]]
+name = "falls_red"
+low = 218
+high = 223
+rate = 5.5
+mode = "forward"
+
+[[cycles]]
+name = "falls_orange"
+low = 224
+high = 229
+rate = 5.5
+mode = "forward"
+
+[[cycles]]
+name = "falls_gold"
+low = 230
+high = 235
+rate = 5.5
+mode = "forward"
+
+[[cycles]]
+name = "falls_yellow"
+low = 236
+high = 241
+rate = 5.5
+mode = "forward"
+
+[[cycles]]
+name = "splash"
+low = 242
+high = 247
+rate = 3.5
+mode = "forward"
+
+[[cycles]]
+name = "sparks"
+low = 248
+high = 255
+rate = 4.0
+mode = "forward"

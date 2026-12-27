@@ -1,0 +1,51 @@
+[package]
+name = "cyclorama"
+version = "0.1.0"
+edition = "2021"
+description = "Ultra-lightweight Wayland color-cycling animated wallpaper engine"
+license = "MIT"
+
+[lib]
+name = "cyclorama"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cyclorama"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[features]
+default = ["cli", "wayland", "bake", "tui"]
+cli = ["dep:clap"]
+wayland = [
+    "dep:smithay-client-toolkit",
+    "dep:calloop",
+]
+bake = ["dep:image"]
+tui = ["cli", "wayland", "bake", "dep:ratatui", "dep:rustix", "dep:toml_edit"]
+
+[dependencies]
+png = "0.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Optional CLI
+clap = { version = "4", features = ["derive"], optional = true }
+
+# Optional Wayland standalone runner (disabled when embedding in a shell like Daru)
+smithay-client-toolkit = { version = "0.19", default-features = false, features = ["calloop"], optional = true }
+calloop = { version = "0.13", features = ["signals"], optional = true }
+
+# Optional wallpaper-to-pixel-art converter ('bake' & 'grid')
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"], optional = true }
+
+# Optional wallpaper list in the terminal (`cyclorama` without a command)
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"], optional = true }
+toml_edit = { version = "0.22", optional = true }
+rustix = { version = "1", default-features = false, features = ["event", "process"], optional = true }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

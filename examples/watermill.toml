@@ -1,0 +1,143 @@
+version = 1
+fps = 20
+blend = true
+scale = "cover"
+crisp = true
+background = [
+    0,
+    0,
+    0,
+]
+
+[[cycles]]
+name = "pool_middle"
+low = 130
+high = 135
+rate = 1.3
+mode = "sine"
+
+[[cycles]]
+name = "pool_light"
+low = 136
+high = 141
+rate = 1.5
+mode = "sine"
+
+[[cycles]]
+name = "stream_deep"
+low = 142
+high = 147
+rate = 2.2
+mode = "forward"
+
+[[cycles]]
+name = "stream_middle"
+low = 148
+high = 153
+rate = 2.2
+mode = "forward"
+
+[[cycles]]
+name = "stream_light"
+low = 154
+high = 159
+rate = 2.2
+mode = "forward"
+
+[[cycles]]
+name = "evening_light"
+low = 160
+high = 165
+rate = 1.5
+mode = "sine"
+
+[[cycles]]
+name = "sunset_on_water"
+low = 166
+high = 171
+rate = 1.8
+mode = "sine"
+
+[[cycles]]
+name = "falls_shade"
+low = 172
+high = 179
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_water"
+low = 180
+high = 187
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_white"
+low = 188
+high = 195
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_sunlit"
+low = 196
+high = 203
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "foam"
+low = 204
+high = 209
+rate = 2.2
+mode = "sine"
+
+[[cycles]]
+name = "smoke_low"
+low = 210
+high = 215
+rate = 1.4
+mode = "forward"
+
+[[cycles]]
+name = "smoke_high"
+low = 216
+high = 221
+rate = 1.4
+mode = "forward"
+
+[[cycles]]
+name = "lights_orange"
+low = 222
+high = 227
+rate = 2.2
+mode = "pingpong"
+
+[[cycles]]
+name = "lights_yellow"
+low = 228
+high = 233
+rate = 2.2
+mode = "pingpong"
+
+[[cycles]]
+name = "lights_bright"
+low = 234
+high = 239
+rate = 2.2
+mode = "pingpong"
+
+[[cycles]]
+name = "fireflies"
+low = 240
+high = 247
+rate = 1.6
+mode = "forward"
+
+[[cycles]]
+name = "fireflies_slow"
+low = 248
+high = 255
+rate = 1.2
+mode = "forward"

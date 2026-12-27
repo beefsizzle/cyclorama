@@ -1,0 +1,8 @@
+/target
+**/*.rs.bk
+*.gif
+!examples/preview.gif
+!examples/list.gif
+*_grid.png
+# Anything goes in here, it stays on this computer
+/dev/

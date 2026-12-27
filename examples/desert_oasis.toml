@@ -1,0 +1,122 @@
+version = 1
+fps = 20
+blend = true
+scale = "cover"
+crisp = true
+background = [
+    0,
+    0,
+    0,
+]
+
+[[cycles]]
+name = "pool_turquoise"
+low = 144
+high = 149
+rate = 1.3
+mode = "sine"
+
+[[cycles]]
+name = "pool_blue"
+low = 150
+high = 155
+rate = 1.3
+mode = "sine"
+
+[[cycles]]
+name = "pool_light"
+low = 156
+high = 161
+rate = 1.5
+mode = "sine"
+
+[[cycles]]
+name = "sunlit_water"
+low = 162
+high = 167
+rate = 1.5
+mode = "sine"
+
+[[cycles]]
+name = "sunlit_glitter"
+low = 168
+high = 173
+rate = 1.5
+mode = "sine"
+
+[[cycles]]
+name = "falls_shade"
+low = 174
+high = 181
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_water"
+low = 182
+high = 189
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_turquoise"
+low = 190
+high = 197
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_white"
+low = 198
+high = 205
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_sunlit"
+low = 206
+high = 211
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_sunlit_white"
+low = 212
+high = 217
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "cascades_shade"
+low = 218
+high = 225
+rate = 4.0
+mode = "forward"
+
+[[cycles]]
+name = "cascades_water"
+low = 226
+high = 233
+rate = 4.0
+mode = "forward"
+
+[[cycles]]
+name = "cascades_white"
+low = 234
+high = 241
+rate = 4.0
+mode = "forward"
+
+[[cycles]]
+name = "foam"
+low = 242
+high = 247
+rate = 2.2
+mode = "sine"
+
+[[cycles]]
+name = "fireflies"
+low = 248
+high = 255
+rate = 1.6
+mode = "forward"

@@ -1,0 +1,232 @@
+# Color-cycling recipe for the winter cabin.
+# Bake with:
+#   cyclorama bake examples/originals/winter_cabin.jpg examples/recipes/winter_cabin.toml -o examples/winter_cabin
+#
+# The river has one zone per color, all with nearly the same shape. That keeps the dark water, the
+# evening sky and the reflection of the bridge apart. Everything is back where it started after 8 seconds.
+
+[output]
+width = 624
+dither = "none"
+static_colors = 256
+fps = 20
+blend = true
+scale = "cover"
+crisp = true
+
+# Stars, only where the sky is dark.
+[[zones]]
+name = "stars"
+shape = { type = "polygon", points = [[0.26, 0], [0.66, 0], [0.6, 0.04], [0.52, 0.08], [0.4, 0.09], [0.33, 0.045], [0.26, 0.045]] }
+filter = { min_luma = 0.46 }
+feather = 0.0
+pattern = "twinkle"
+wavelength = 9.0
+turbulence = 0.5
+luma_influence = 0.2
+contrast = 0.9
+colors = 10
+palette = ["#4a5a8c", "#8d9cc8", "#f4f6ff", "#8d9cc8"]
+rate = 2.5
+mode = "forward"
+
+# Smoke from the chimney, in two tones.
+[[zones]]
+name = "smoke_dark"
+shape = { type = "polygon", points = [[0.217, 0.367], [0.214, 0.33], [0.226, 0.312], [0.221, 0.298], [0.235, 0.285], [0.255, 0.278], [0.272, 0.255], [0.285, 0.232], [0.3, 0.22], [0.318, 0.222], [0.31, 0.238], [0.297, 0.258], [0.287, 0.282], [0.273, 0.305], [0.255, 0.32], [0.241, 0.32], [0.239, 0.336], [0.231, 0.35], [0.233, 0.367]] }
+filter = { min_luma = 0.34, max_sat = 0.18 }
+feather = 0.008
+pattern = "flow_up"
+wavelength = 26.0
+turbulence = 0.3
+luma_influence = 0.4
+contrast = 0.8
+colors = 8
+palette = "sample"
+rate = 2.0
+mode = "forward"
+
+[[zones]]
+name = "smoke_light"
+shape = { type = "polygon", points = [[0.217, 0.367], [0.214, 0.33], [0.226, 0.312], [0.221, 0.298], [0.235, 0.285], [0.255, 0.278], [0.272, 0.255], [0.285, 0.232], [0.3, 0.22], [0.318, 0.222], [0.31, 0.238], [0.297, 0.258], [0.287, 0.282], [0.273, 0.305], [0.255, 0.32], [0.241, 0.32], [0.239, 0.336], [0.231, 0.35], [0.233, 0.367]] }
+filter = { min_luma = 0.50, max_sat = 0.18 }
+feather = 0.008
+pattern = "flow_up"
+wavelength = 26.0
+turbulence = 0.3
+luma_influence = 0.4
+contrast = 0.8
+colors = 8
+palette = "sample"
+rate = 2.0
+mode = "forward"
+
+# The river behind the bridge.
+[[zones]]
+name = "far_deep"
+shape = { type = "polygon", points = [[0.545, 0.61], [0.6, 0.597], [0.62, 0.6], [0.605, 0.618], [0.632, 0.622], [0.627, 0.634], [0.66, 0.642], [0.7, 0.645], [0.71, 0.655], [0.745, 0.664], [0.765, 0.675], [0.79, 0.68], [0.775, 0.7], [0.772, 0.73], [0.755, 0.735], [0.765, 0.7], [0.73, 0.683], [0.7, 0.67], [0.68, 0.66], [0.61, 0.657], [0.59, 0.645], [0.565, 0.632], [0.545, 0.622]] }
+filter = { min_luma = 0.10, max_luma = 0.62, hue_range = [180, 280] }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 9.0
+turbulence = 0.4
+luma_influence = 0.4
+contrast = 0.8
+colors = 8
+palette = "sample"
+rate = 1.75
+mode = "sine"
+
+[[zones]]
+name = "far_light"
+shape = { type = "polygon", points = [[0.545, 0.61], [0.6, 0.597], [0.62, 0.6], [0.605, 0.618], [0.632, 0.622], [0.627, 0.634], [0.66, 0.642], [0.7, 0.645], [0.71, 0.655], [0.745, 0.664], [0.765, 0.675], [0.79, 0.68], [0.775, 0.7], [0.772, 0.73], [0.755, 0.735], [0.765, 0.7], [0.73, 0.683], [0.7, 0.67], [0.68, 0.66], [0.61, 0.657], [0.59, 0.645], [0.565, 0.632], [0.545, 0.622]] }
+filter = { min_luma = 0.36, max_luma = 0.64, hue_range = [180, 20] }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 9.0
+turbulence = 0.4
+luma_influence = 0.4
+contrast = 0.8
+colors = 8
+palette = "sample"
+rate = 1.75
+mode = "sine"
+
+# The river in front: dark teal water, violet water and the pink evening sky in it. Ice,
+# rocks and snow stay still, as they are brighter or brown.
+[[zones]]
+name = "river_deep"
+shape = { type = "polygon", points = [[0.305, 0.925], [0.33, 0.905], [0.36, 0.895], [0.385, 0.882], [0.41, 0.882], [0.43, 0.87], [0.455, 0.862], [0.48, 0.858], [0.5, 0.845], [0.472, 0.838], [0.475, 0.825], [0.5, 0.815], [0.525, 0.806], [0.533, 0.79], [0.55, 0.778], [0.575, 0.776], [0.595, 0.772], [0.61, 0.763], [0.6, 0.746], [0.625, 0.746], [0.655, 0.757], [0.667, 0.768], [0.685, 0.79], [0.665, 0.8], [0.657, 0.825], [0.665, 0.84], [0.69, 0.858], [0.65, 0.875], [0.62, 0.885], [0.6, 0.878], [0.575, 0.882], [0.56, 0.9], [0.545, 0.915], [0.53, 0.925], [0.555, 0.937], [0.55, 0.95], [0.52, 0.965], [0.5, 0.97], [0.47, 0.98], [0.46, 0.998], [0.375, 0.998], [0.365, 0.985], [0.35, 0.965], [0.335, 0.955], [0.325, 0.935]] }
+filter = { min_luma = 0.04, max_luma = 0.40, hue_range = [170, 222] }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 12.0
+turbulence = 0.4
+luma_influence = 0.45
+contrast = 0.65
+colors = 8
+palette = "sample"
+rate = 1.75
+mode = "sine"
+
+[[zones]]
+name = "river_teal"
+shape = { type = "polygon", points = [[0.305, 0.925], [0.33, 0.905], [0.36, 0.895], [0.385, 0.882], [0.41, 0.882], [0.43, 0.87], [0.455, 0.862], [0.48, 0.858], [0.5, 0.845], [0.472, 0.838], [0.475, 0.825], [0.5, 0.815], [0.525, 0.806], [0.533, 0.79], [0.55, 0.778], [0.575, 0.776], [0.595, 0.772], [0.61, 0.763], [0.6, 0.746], [0.625, 0.746], [0.655, 0.757], [0.667, 0.768], [0.685, 0.79], [0.665, 0.8], [0.657, 0.825], [0.665, 0.84], [0.69, 0.858], [0.65, 0.875], [0.62, 0.885], [0.6, 0.878], [0.575, 0.882], [0.56, 0.9], [0.545, 0.915], [0.53, 0.925], [0.555, 0.937], [0.55, 0.95], [0.52, 0.965], [0.5, 0.97], [0.47, 0.98], [0.46, 0.998], [0.375, 0.998], [0.365, 0.985], [0.35, 0.965], [0.335, 0.955], [0.325, 0.935]] }
+filter = { min_luma = 0.27, max_luma = 0.46, hue_range = [170, 222] }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 12.0
+turbulence = 0.4
+luma_influence = 0.45
+contrast = 0.65
+colors = 8
+palette = "sample"
+rate = 1.75
+mode = "sine"
+
+[[zones]]
+name = "river_violet"
+shape = { type = "polygon", points = [[0.305, 0.925], [0.33, 0.905], [0.36, 0.895], [0.385, 0.882], [0.41, 0.882], [0.43, 0.87], [0.455, 0.862], [0.48, 0.858], [0.5, 0.845], [0.472, 0.838], [0.475, 0.825], [0.5, 0.815], [0.525, 0.806], [0.533, 0.79], [0.55, 0.778], [0.575, 0.776], [0.595, 0.772], [0.61, 0.763], [0.6, 0.746], [0.625, 0.746], [0.655, 0.757], [0.667, 0.768], [0.685, 0.79], [0.665, 0.8], [0.657, 0.825], [0.665, 0.84], [0.69, 0.858], [0.65, 0.875], [0.62, 0.885], [0.6, 0.878], [0.575, 0.882], [0.56, 0.9], [0.545, 0.915], [0.53, 0.925], [0.555, 0.937], [0.55, 0.95], [0.52, 0.965], [0.5, 0.97], [0.47, 0.98], [0.46, 0.998], [0.375, 0.998], [0.365, 0.985], [0.35, 0.965], [0.335, 0.955], [0.325, 0.935]] }
+filter = { min_luma = 0.20, max_luma = 0.46, hue_range = [232, 320] }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 12.0
+turbulence = 0.4
+luma_influence = 0.45
+contrast = 0.65
+colors = 8
+palette = "sample"
+rate = 1.75
+mode = "sine"
+
+[[zones]]
+name = "river_dusk"
+shape = { type = "polygon", points = [[0.305, 0.925], [0.33, 0.905], [0.36, 0.895], [0.385, 0.882], [0.41, 0.882], [0.43, 0.87], [0.455, 0.862], [0.48, 0.858], [0.5, 0.845], [0.472, 0.838], [0.475, 0.825], [0.5, 0.815], [0.525, 0.806], [0.533, 0.79], [0.55, 0.778], [0.575, 0.776], [0.595, 0.772], [0.61, 0.763], [0.6, 0.746], [0.625, 0.746], [0.655, 0.757], [0.667, 0.768], [0.685, 0.79], [0.665, 0.8], [0.657, 0.825], [0.665, 0.84], [0.69, 0.858], [0.65, 0.875], [0.62, 0.885], [0.6, 0.878], [0.575, 0.882], [0.56, 0.9], [0.545, 0.915], [0.53, 0.925], [0.555, 0.937], [0.55, 0.95], [0.52, 0.965], [0.5, 0.97], [0.47, 0.98], [0.46, 0.998], [0.375, 0.998], [0.365, 0.985], [0.35, 0.965], [0.335, 0.955], [0.325, 0.935]] }
+filter = { min_luma = 0.42, max_luma = 0.60, hue_range = [225, 330] }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 12.0
+turbulence = 0.4
+luma_influence = 0.45
+contrast = 0.65
+colors = 8
+palette = "sample"
+rate = 1.75
+mode = "sine"
+
+[[zones]]
+name = "river_sunset"
+shape = { type = "polygon", points = [[0.455, 0.815], [0.53, 0.785], [0.6, 0.75], [0.655, 0.76], [0.675, 0.785], [0.655, 0.805], [0.6, 0.825], [0.595, 0.85], [0.65, 0.86], [0.63, 0.876], [0.575, 0.878], [0.54, 0.9], [0.46, 0.89]] }
+filter = { min_luma = 0.42, max_luma = 0.72, min_sat = 0.10, hue_range = [325, 35] }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 12.0
+turbulence = 0.4
+luma_influence = 0.45
+contrast = 0.65
+colors = 8
+palette = "sample"
+rate = 1.75
+mode = "sine"
+
+# The windows in the water.
+[[zones]]
+name = "window_reflection"
+shape = { type = "polygon", points = [[0.35, 0.9], [0.425, 0.875], [0.44, 0.875], [0.44, 0.908], [0.385, 0.93], [0.35, 0.938]] }
+filter = { min_luma = 0.24, min_sat = 0.20, hue_range = [15, 60] }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 7.0
+turbulence = 0.35
+luma_influence = 0.6
+contrast = 0.8
+colors = 6
+palette = "sample"
+rate = 2.5
+mode = "sine"
+
+# Light in the windows and the lantern.
+[[zones]]
+name = "windows"
+shape = { type = "rect", x = 0.2, y = 0.54, w = 0.175, h = 0.065 }
+filter = { min_luma = 0.55, min_sat = 0.5, hue_range = [25, 60] }
+feather = 0.0
+pattern = "flicker"
+wavelength = 10.0
+turbulence = 0.3
+luma_influence = 0.5
+contrast = 0.6
+colors = 8
+palette = "sample"
+rate = 1.75
+mode = "pingpong"
+
+[[zones]]
+name = "attic_window"
+shape = { type = "rect", x = 0.31, y = 0.45, w = 0.025, h = 0.045 }
+filter = { min_luma = 0.55, min_sat = 0.5, hue_range = [25, 60] }
+feather = 0.0
+pattern = "flicker"
+wavelength = 10.0
+turbulence = 0.3
+luma_influence = 0.5
+contrast = 0.6
+colors = 6
+palette = "sample"
+rate = 2.5
+mode = "pingpong"
+
+[[zones]]
+name = "lantern"
+shape = { type = "ellipse", cx = 0.3435, cy = 0.572, rx = 0.005, ry = 0.012 }
+filter = { min_luma = 0.55, min_sat = 0.5, hue_range = [25, 60] }
+feather = 0.0
+pattern = "flicker"
+wavelength = 8.0
+turbulence = 0.3
+luma_influence = 0.5
+contrast = 0.4
+colors = 6
+palette = "sample"
+rate = 2.5
+mode = "pingpong"

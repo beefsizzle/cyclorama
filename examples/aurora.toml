@@ -1,0 +1,143 @@
+version = 1
+fps = 20
+blend = true
+scale = "cover"
+crisp = true
+background = [
+    0,
+    0,
+    0,
+]
+
+[[cycles]]
+name = "stars"
+low = 138
+high = 147
+rate = 2.5
+mode = "forward"
+
+[[cycles]]
+name = "aurora_green_1"
+low = 148
+high = 153
+rate = 1.05
+mode = "sine"
+
+[[cycles]]
+name = "aurora_green_2"
+low = 154
+high = 159
+rate = 1.05
+mode = "sine"
+
+[[cycles]]
+name = "aurora_green_3"
+low = 160
+high = 165
+rate = 1.05
+mode = "sine"
+
+[[cycles]]
+name = "aurora_green_4"
+low = 166
+high = 171
+rate = 1.05
+mode = "sine"
+
+[[cycles]]
+name = "aurora_green_5"
+low = 172
+high = 177
+rate = 1.05
+mode = "sine"
+
+[[cycles]]
+name = "aurora_green_6"
+low = 178
+high = 183
+rate = 1.05
+mode = "sine"
+
+[[cycles]]
+name = "aurora_purple_1"
+low = 184
+high = 189
+rate = 1.05
+mode = "sine"
+
+[[cycles]]
+name = "aurora_purple_2"
+low = 190
+high = 195
+rate = 1.05
+mode = "sine"
+
+[[cycles]]
+name = "aurora_purple_3"
+low = 196
+high = 201
+rate = 1.05
+mode = "sine"
+
+[[cycles]]
+name = "aurora_purple_4"
+low = 202
+high = 207
+rate = 1.05
+mode = "sine"
+
+[[cycles]]
+name = "aurora_purple_5"
+low = 208
+high = 213
+rate = 1.05
+mode = "sine"
+
+[[cycles]]
+name = "aurora_purple_6"
+low = 214
+high = 219
+rate = 1.05
+mode = "sine"
+
+[[cycles]]
+name = "aurora_purple_7"
+low = 220
+high = 225
+rate = 1.05
+mode = "sine"
+
+[[cycles]]
+name = "reflection_green_dark"
+low = 226
+high = 231
+rate = 1.8
+mode = "sine"
+
+[[cycles]]
+name = "reflection_green_light"
+low = 232
+high = 237
+rate = 1.8
+mode = "sine"
+
+[[cycles]]
+name = "reflection_purple_dark"
+low = 238
+high = 243
+rate = 1.8
+mode = "sine"
+
+[[cycles]]
+name = "reflection_purple_light"
+low = 244
+high = 249
+rate = 1.8
+mode = "sine"
+
+[[cycles]]
+name = "cabin_windows"
+low = 250
+high = 255
+rate = 2.5
+mode = "pingpong"

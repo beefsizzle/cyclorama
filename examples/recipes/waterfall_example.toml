@@ -1,0 +1,55 @@
+# Example recipe.toml for a mountain waterfall & sunset lake wallpaper.
+# Bake with:
+#   cyclorama bake photo.jpg examples/recipes/waterfall_example.toml -o my_scene --preview preview.gif
+
+[output]
+width = 480
+dither = "none"
+static_colors = 176
+fps = 24
+blend = true
+scale = "cover"
+crisp = true
+
+[[zones]]
+name = "waterfall"
+shape = { type = "polygon", points = [[0.42, 0.28], [0.50, 0.28], [0.53, 0.64], [0.39, 0.64]] }
+filter = { min_luma = 0.50, hue_range = [175, 240] }
+feather = 0.02
+pattern = "waterfall"
+wavelength = 40.0
+contrast = 0.9
+turbulence = 0.3
+luma_influence = 0.3
+colors = 16
+palette = "sample"
+rate = 11.0
+mode = "forward"
+
+[[zones]]
+name = "lake_shimmer"
+shape = { type = "rect", x = 0.0, y = 0.64, w = 1.0, h = 0.36 }
+filter = { min_luma = 0.25 }
+feather = 0.025
+pattern = "wave_h"
+wavelength = 22.0
+turbulence = 0.40
+luma_influence = 0.55
+colors = 16
+palette = "sample"
+rate = 4.5
+mode = "sine"
+
+[[zones]]
+name = "drifting_clouds"
+shape = { type = "rect", x = 0.0, y = 0.05, w = 1.0, h = 0.32 }
+filter = { min_luma = 0.55 }
+feather = 0.03
+pattern = "flow_right"
+wavelength = 36.0
+turbulence = 0.45
+luma_influence = 0.50
+colors = 12
+palette = "sample"
+rate = 1.5
+mode = "forward"

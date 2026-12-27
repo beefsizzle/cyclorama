@@ -1,0 +1,150 @@
+version = 1
+fps = 20
+blend = true
+scale = "cover"
+crisp = true
+background = [
+    0,
+    0,
+    0,
+]
+
+[[cycles]]
+name = "tubes_pink"
+low = 114
+high = 119
+rate = 1.4
+mode = "sine"
+
+[[cycles]]
+name = "tubes_blue"
+low = 120
+high = 125
+rate = 1.4
+mode = "sine"
+
+[[cycles]]
+name = "tubes_orange"
+low = 126
+high = 131
+rate = 1.4
+mode = "sine"
+
+[[cycles]]
+name = "panels_magenta"
+low = 132
+high = 137
+rate = 1.2
+mode = "sine"
+
+[[cycles]]
+name = "panels_pink"
+low = 138
+high = 143
+rate = 1.2
+mode = "sine"
+
+[[cycles]]
+name = "panels_turquoise"
+low = 144
+high = 149
+rate = 1.2
+mode = "sine"
+
+[[cycles]]
+name = "panels_orange"
+low = 150
+high = 155
+rate = 1.2
+mode = "sine"
+
+[[cycles]]
+name = "puddles_pink"
+low = 156
+high = 161
+rate = 1.5
+mode = "sine"
+
+[[cycles]]
+name = "puddles_blue"
+low = 162
+high = 167
+rate = 1.5
+mode = "sine"
+
+[[cycles]]
+name = "puddles_red"
+low = 168
+high = 173
+rate = 1.5
+mode = "sine"
+
+[[cycles]]
+name = "puddles_yellow"
+low = 174
+high = 179
+rate = 1.5
+mode = "sine"
+
+[[cycles]]
+name = "worn_sign"
+low = 180
+high = 195
+rate = 3.2
+mode = "forward"
+
+[[cycles]]
+name = "worn_sign_letters"
+low = 196
+high = 211
+rate = 3.2
+mode = "forward"
+
+[[cycles]]
+name = "lanterns"
+low = 212
+high = 219
+rate = 3.0
+mode = "pingpong"
+
+[[cycles]]
+name = "steam"
+low = 220
+high = 225
+rate = 1.5
+mode = "forward"
+
+[[cycles]]
+name = "steam_middle"
+low = 226
+high = 231
+rate = 1.5
+mode = "forward"
+
+[[cycles]]
+name = "steam_dense"
+low = 232
+high = 237
+rate = 1.5
+mode = "forward"
+
+[[cycles]]
+name = "steam_warm"
+low = 238
+high = 243
+rate = 1.5
+mode = "forward"
+
+[[cycles]]
+name = "steam_warm_dense"
+low = 244
+high = 249
+rate = 1.5
+mode = "forward"
+
+[[cycles]]
+name = "stars"
+low = 250
+high = 255
+rate = 1.2
+mode = "forward"

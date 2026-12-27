@@ -1,0 +1,52 @@
+version = 1
+fps = 24
+blend = true
+scale = "cover"
+crisp = true
+background = [
+    11,
+    12,
+    34,
+]
+
+[[cycles]]
+name = "waterfall"
+low = 160
+high = 175
+rate = 12.0
+mode = "forward"
+
+[[cycles]]
+name = "lake_shimmer"
+low = 176
+high = 191
+rate = 4.5
+mode = "sine"
+
+[[cycles]]
+name = "waterfall_ripples"
+low = 192
+high = 207
+rate = 7.5
+mode = "forward"
+
+[[cycles]]
+name = "campfire_glow"
+low = 208
+high = 219
+rate = 6.0
+mode = "pingpong"
+
+[[cycles]]
+name = "twilight_clouds"
+low = 220
+high = 235
+rate = 1.4
+mode = "reverse"
+
+[[cycles]]
+name = "twinkling_stars"
+low = 236
+high = 243
+rate = 2.2
+mode = "sine"

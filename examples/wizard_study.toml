@@ -1,0 +1,150 @@
+version = 1
+fps = 20
+blend = true
+scale = "cover"
+crisp = true
+background = [
+    0,
+    0,
+    0,
+]
+
+[[cycles]]
+name = "fire_orange"
+low = 124
+high = 131
+rate = 6.0
+mode = "forward"
+
+[[cycles]]
+name = "fire_yellow"
+low = 132
+high = 139
+rate = 6.0
+mode = "forward"
+
+[[cycles]]
+name = "fire_white"
+low = 140
+high = 145
+rate = 6.0
+mode = "forward"
+
+[[cycles]]
+name = "cauldron_glow"
+low = 146
+high = 151
+rate = 3.0
+mode = "pingpong"
+
+[[cycles]]
+name = "coals"
+low = 152
+high = 157
+rate = 3.0
+mode = "pingpong"
+
+[[cycles]]
+name = "coals_bright"
+low = 158
+high = 163
+rate = 3.0
+mode = "pingpong"
+
+[[cycles]]
+name = "sparks"
+low = 164
+high = 171
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "candles_orange"
+low = 172
+high = 177
+rate = 3.0
+mode = "pingpong"
+
+[[cycles]]
+name = "candles_yellow"
+low = 178
+high = 183
+rate = 3.0
+mode = "pingpong"
+
+[[cycles]]
+name = "crystal_deep"
+low = 184
+high = 189
+rate = 1.4
+mode = "sine"
+
+[[cycles]]
+name = "crystal_middle"
+low = 190
+high = 195
+rate = 1.4
+mode = "sine"
+
+[[cycles]]
+name = "crystal_violet"
+low = 196
+high = 201
+rate = 1.4
+mode = "sine"
+
+[[cycles]]
+name = "crystal_light"
+low = 202
+high = 207
+rate = 1.4
+mode = "sine"
+
+[[cycles]]
+name = "crystal_on_desk"
+low = 208
+high = 213
+rate = 1.4
+mode = "sine"
+
+[[cycles]]
+name = "potion"
+low = 214
+high = 219
+rate = 2.0
+mode = "sine"
+
+[[cycles]]
+name = "potion_light"
+low = 220
+high = 225
+rate = 2.4
+mode = "sine"
+
+[[cycles]]
+name = "bubbles"
+low = 226
+high = 233
+rate = 2.4
+mode = "forward"
+
+[[cycles]]
+name = "sand"
+low = 234
+high = 239
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "stars_glow"
+low = 240
+high = 247
+rate = 1.5
+mode = "forward"
+
+[[cycles]]
+name = "stars"
+low = 248
+high = 255
+rate = 1.5
+mode = "forward"

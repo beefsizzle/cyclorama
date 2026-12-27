@@ -1,0 +1,129 @@
+version = 1
+fps = 20
+blend = true
+scale = "cover"
+crisp = true
+background = [
+    0,
+    0,
+    0,
+]
+
+[[cycles]]
+name = "sea_dusk"
+low = 144
+high = 151
+rate = 1.75
+mode = "sine"
+
+[[cycles]]
+name = "sea_teal"
+low = 152
+high = 159
+rate = 1.75
+mode = "sine"
+
+[[cycles]]
+name = "sea_gold"
+low = 160
+high = 167
+rate = 1.75
+mode = "sine"
+
+[[cycles]]
+name = "cove_deep"
+low = 168
+high = 175
+rate = 1.75
+mode = "sine"
+
+[[cycles]]
+name = "cove_mid"
+low = 176
+high = 183
+rate = 1.75
+mode = "sine"
+
+[[cycles]]
+name = "cove_light"
+low = 184
+high = 191
+rate = 1.75
+mode = "sine"
+
+[[cycles]]
+name = "cove_foam"
+low = 192
+high = 199
+rate = 1.75
+mode = "sine"
+
+[[cycles]]
+name = "cove_gold"
+low = 200
+high = 203
+rate = 1.5
+mode = "sine"
+
+[[cycles]]
+name = "sun_glint"
+low = 204
+high = 207
+rate = 1.5
+mode = "sine"
+
+[[cycles]]
+name = "falls_shade"
+low = 208
+high = 215
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_light"
+low = 216
+high = 223
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "falls_white"
+low = 224
+high = 231
+rate = 5.0
+mode = "forward"
+
+[[cycles]]
+name = "foam_top"
+low = 232
+high = 237
+rate = 3.0
+mode = "forward"
+
+[[cycles]]
+name = "foam_bottom"
+low = 238
+high = 243
+rate = 3.0
+mode = "forward"
+
+[[cycles]]
+name = "lamp_left"
+low = 244
+high = 247
+rate = 1.5
+mode = "pingpong"
+
+[[cycles]]
+name = "lamp_right"
+low = 248
+high = 251
+rate = 2.25
+mode = "pingpong"
+
+[[cycles]]
+name = "lamp_far"
+low = 252
+high = 255
+rate = 1.5
+mode = "pingpong"

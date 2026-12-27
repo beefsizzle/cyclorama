@@ -1,0 +1,261 @@
+# Color-cycling recipe for the coastal bridge, the picture at the top of the README.
+# Bake with:
+#   cyclorama bake examples/originals/coastal_bridge.jpg examples/recipes/coastal_bridge.toml -o examples/coastal_bridge
+#
+# Water, cove and sea have one zone per tone, all with the same shape. That keeps the light and
+# dark of the painting, where a single zone would even it out.
+# The speeds are chosen so that everything is back where it started after exactly 8 seconds.
+
+[output]
+width = 624
+dither = "none"
+static_colors = 152
+fps = 20
+blend = true
+scale = "cover"
+crisp = true
+
+# The sea: pink dusk, teal swells and the gold path of the sun. The shape goes around the left lamp,
+# so that its glow stays.
+[[zones]]
+name = "sea_dusk"
+shape = { type = "polygon", points = [[0.07, 0.392], [0.245, 0.386], [0.27, 0.398], [0.303, 0.402], [0.298, 0.432], [0.285, 0.436], [0.274, 0.43], [0.262, 0.446], [0.262, 0.454], [0.357, 0.454], [0.357, 0.43], [0.375, 0.432], [0.378, 0.444], [0.4, 0.455], [0.45, 0.458], [0.447, 0.475], [0.436, 0.495], [0.431, 0.52], [0.38, 0.519], [0.34, 0.526], [0.3, 0.541], [0.27, 0.556], [0.235, 0.565], [0.214, 0.565], [0.212, 0.525], [0.2, 0.503], [0.175, 0.498], [0.157, 0.502], [0.152, 0.54], [0.15, 0.572], [0.137, 0.55], [0.13, 0.51], [0.11, 0.47], [0.085, 0.46], [0.07, 0.44]] }
+filter = { min_luma = 0.4 }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 9.0
+turbulence = 0.36
+luma_influence = 0.5
+contrast = 0.6
+colors = 8
+rate = 1.75
+mode = "sine"
+
+[[zones]]
+name = "sea_teal"
+shape = { type = "polygon", points = [[0.07, 0.392], [0.245, 0.386], [0.27, 0.398], [0.303, 0.402], [0.298, 0.432], [0.285, 0.436], [0.274, 0.43], [0.262, 0.446], [0.262, 0.454], [0.357, 0.454], [0.357, 0.43], [0.375, 0.432], [0.378, 0.444], [0.4, 0.455], [0.45, 0.458], [0.447, 0.475], [0.436, 0.495], [0.431, 0.52], [0.38, 0.519], [0.34, 0.526], [0.3, 0.541], [0.27, 0.556], [0.235, 0.565], [0.214, 0.565], [0.212, 0.525], [0.2, 0.503], [0.175, 0.498], [0.157, 0.502], [0.152, 0.54], [0.15, 0.572], [0.137, 0.55], [0.13, 0.51], [0.11, 0.47], [0.085, 0.46], [0.07, 0.44]] }
+filter = { min_luma = 0.36, min_sat = 0.16, hue_range = [150, 215] }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 9.0
+turbulence = 0.36
+luma_influence = 0.5
+contrast = 0.6
+colors = 8
+rate = 1.75
+mode = "sine"
+
+[[zones]]
+name = "sea_gold"
+shape = { type = "polygon", points = [[0.07, 0.392], [0.245, 0.386], [0.27, 0.398], [0.303, 0.402], [0.298, 0.432], [0.285, 0.436], [0.274, 0.43], [0.262, 0.446], [0.262, 0.454], [0.357, 0.454], [0.357, 0.43], [0.375, 0.432], [0.378, 0.444], [0.4, 0.455], [0.45, 0.458], [0.447, 0.475], [0.436, 0.495], [0.431, 0.52], [0.38, 0.519], [0.34, 0.526], [0.3, 0.541], [0.27, 0.556], [0.235, 0.565], [0.214, 0.565], [0.212, 0.525], [0.2, 0.503], [0.175, 0.498], [0.157, 0.502], [0.152, 0.54], [0.15, 0.572], [0.137, 0.55], [0.13, 0.51], [0.11, 0.47], [0.085, 0.46], [0.07, 0.44]] }
+filter = { min_luma = 0.6, min_sat = 0.45, hue_range = [5, 55] }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 9.0
+turbulence = 0.36
+luma_influence = 0.5
+contrast = 0.8
+colors = 8
+rate = 1.75
+mode = "sine"
+
+# The cove, from deep water to foam lines. Later zones win where several match.
+[[zones]]
+name = "cove_deep"
+shape = { type = "polygon", points = [[0.32, 0.725], [0.32, 0.7], [0.33, 0.662], [0.355, 0.63], [0.385, 0.605], [0.405, 0.602], [0.39, 0.625], [0.372, 0.638], [0.4, 0.655], [0.425, 0.665], [0.418, 0.685], [0.44, 0.692], [0.465, 0.707], [0.49, 0.718], [0.53, 0.722], [0.56, 0.718], [0.6, 0.708], [0.64, 0.725], [0.7, 0.735], [0.745, 0.737], [0.73, 0.755], [0.715, 0.78], [0.71, 0.8], [0.7, 0.825], [0.66, 0.805], [0.635, 0.8], [0.615, 0.815], [0.6, 0.83], [0.59, 0.86], [0.575, 0.88], [0.565, 0.9], [0.55, 0.925], [0.44, 0.93], [0.4, 0.9], [0.35, 0.895], [0.3, 0.88], [0.24, 0.86], [0.225, 0.835], [0.25, 0.815], [0.29, 0.8], [0.325, 0.795], [0.347, 0.768], [0.335, 0.74]] }
+filter = { min_luma = 0.18, hue_range = [140, 230] }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 12.0
+turbulence = 0.42
+luma_influence = 0.4
+contrast = 0.8
+colors = 8
+rate = 1.75
+mode = "sine"
+
+[[zones]]
+name = "cove_mid"
+shape = { type = "polygon", points = [[0.32, 0.725], [0.32, 0.7], [0.33, 0.662], [0.355, 0.63], [0.385, 0.605], [0.405, 0.602], [0.39, 0.625], [0.372, 0.638], [0.4, 0.655], [0.425, 0.665], [0.418, 0.685], [0.44, 0.692], [0.465, 0.707], [0.49, 0.718], [0.53, 0.722], [0.56, 0.718], [0.6, 0.708], [0.64, 0.725], [0.7, 0.735], [0.745, 0.737], [0.73, 0.755], [0.715, 0.78], [0.71, 0.8], [0.7, 0.825], [0.66, 0.805], [0.635, 0.8], [0.615, 0.815], [0.6, 0.83], [0.59, 0.86], [0.575, 0.88], [0.565, 0.9], [0.55, 0.925], [0.44, 0.93], [0.4, 0.9], [0.35, 0.895], [0.3, 0.88], [0.24, 0.86], [0.225, 0.835], [0.25, 0.815], [0.29, 0.8], [0.325, 0.795], [0.347, 0.768], [0.335, 0.74]] }
+filter = { min_luma = 0.36, hue_range = [130, 240] }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 12.0
+turbulence = 0.42
+luma_influence = 0.4
+contrast = 0.8
+colors = 8
+rate = 1.75
+mode = "sine"
+
+[[zones]]
+name = "cove_light"
+shape = { type = "polygon", points = [[0.32, 0.725], [0.32, 0.7], [0.33, 0.662], [0.355, 0.63], [0.385, 0.605], [0.405, 0.602], [0.39, 0.625], [0.372, 0.638], [0.4, 0.655], [0.425, 0.665], [0.418, 0.685], [0.44, 0.692], [0.465, 0.707], [0.49, 0.718], [0.53, 0.722], [0.56, 0.718], [0.6, 0.708], [0.64, 0.725], [0.7, 0.735], [0.745, 0.737], [0.73, 0.755], [0.715, 0.78], [0.71, 0.8], [0.7, 0.825], [0.66, 0.805], [0.635, 0.8], [0.615, 0.815], [0.6, 0.83], [0.59, 0.86], [0.575, 0.88], [0.565, 0.9], [0.55, 0.925], [0.44, 0.93], [0.4, 0.9], [0.35, 0.895], [0.3, 0.88], [0.24, 0.86], [0.225, 0.835], [0.25, 0.815], [0.29, 0.8], [0.325, 0.795], [0.347, 0.768], [0.335, 0.74]] }
+filter = { min_luma = 0.54 }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 12.0
+turbulence = 0.42
+luma_influence = 0.4
+contrast = 0.8
+colors = 8
+rate = 1.75
+mode = "sine"
+
+[[zones]]
+name = "cove_foam"
+shape = { type = "polygon", points = [[0.55, 0.725], [0.6, 0.706], [0.64, 0.722], [0.7, 0.733], [0.75, 0.737], [0.73, 0.76], [0.715, 0.8], [0.62, 0.8], [0.56, 0.765]] }
+filter = { min_luma = 0.46 }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 12.0
+turbulence = 0.42
+luma_influence = 0.4
+contrast = 0.8
+colors = 8
+rate = 1.75
+mode = "sine"
+
+# Sunset colors under the arch and on the water.
+[[zones]]
+name = "cove_gold"
+shape = { type = "polygon", points = [[0.32, 0.725], [0.32, 0.7], [0.33, 0.662], [0.4, 0.655], [0.42, 0.7], [0.42, 0.79], [0.34, 0.79]] }
+filter = { min_luma = 0.45, min_sat = 0.2, hue_range = [350, 55] }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 8.0
+turbulence = 0.36
+luma_influence = 0.4
+contrast = 0.8
+colors = 4
+rate = 1.5
+mode = "sine"
+
+[[zones]]
+name = "sun_glint"
+shape = { type = "ellipse", cx = 0.545, cy = 0.828, rx = 0.03, ry = 0.036 }
+filter = { min_luma = 0.38, min_sat = 0.2, hue_range = [340, 45] }
+feather = 0.004
+pattern = "water_shimmer"
+wavelength = 7.0
+turbulence = 0.36
+luma_influence = 0.4
+contrast = 0.9
+colors = 4
+rate = 1.5
+mode = "sine"
+
+# Both waterfalls: shade, water and the white strands on top.
+[[zones]]
+name = "falls_shade"
+shape = { type = "polygon", points = [[0.757, 0.278], [0.8, 0.274], [0.823, 0.276], [0.818, 0.3], [0.822, 0.34], [0.815, 0.42], [0.817, 0.46], [0.8, 0.495], [0.782, 0.525], [0.783, 0.6], [0.78, 0.705], [0.72, 0.705], [0.65, 0.69], [0.645, 0.64], [0.66, 0.58], [0.665, 0.54], [0.685, 0.505], [0.7, 0.49], [0.705, 0.465], [0.728, 0.45], [0.735, 0.38], [0.745, 0.31]] }
+filter = { min_luma = 0.28, hue_range = [150, 250] }
+feather = 0.004
+pattern = "waterfall"
+wavelength = 40.0
+turbulence = 0.3
+luma_influence = 0.3
+contrast = 0.9
+colors = 8
+rate = 5.0
+mode = "forward"
+
+[[zones]]
+name = "falls_light"
+shape = { type = "polygon", points = [[0.757, 0.278], [0.8, 0.274], [0.823, 0.276], [0.818, 0.3], [0.822, 0.34], [0.815, 0.42], [0.817, 0.46], [0.8, 0.495], [0.782, 0.525], [0.783, 0.6], [0.78, 0.705], [0.72, 0.705], [0.65, 0.69], [0.645, 0.64], [0.66, 0.58], [0.665, 0.54], [0.685, 0.505], [0.7, 0.49], [0.705, 0.465], [0.728, 0.45], [0.735, 0.38], [0.745, 0.31]] }
+filter = { min_luma = 0.5, hue_range = [100, 250] }
+feather = 0.004
+pattern = "waterfall"
+wavelength = 40.0
+turbulence = 0.3
+luma_influence = 0.3
+contrast = 0.9
+colors = 8
+rate = 5.0
+mode = "forward"
+
+[[zones]]
+name = "falls_white"
+shape = { type = "polygon", points = [[0.757, 0.278], [0.8, 0.274], [0.823, 0.276], [0.818, 0.3], [0.822, 0.34], [0.815, 0.42], [0.817, 0.46], [0.8, 0.495], [0.782, 0.525], [0.783, 0.6], [0.78, 0.705], [0.72, 0.705], [0.65, 0.69], [0.645, 0.64], [0.66, 0.58], [0.665, 0.54], [0.685, 0.505], [0.7, 0.49], [0.705, 0.465], [0.728, 0.45], [0.735, 0.38], [0.745, 0.31]] }
+filter = { min_luma = 0.7 }
+feather = 0.004
+pattern = "waterfall"
+wavelength = 40.0
+turbulence = 0.3
+luma_influence = 0.3
+contrast = 0.9
+colors = 8
+rate = 5.0
+mode = "forward"
+
+# Foam where the water lands.
+[[zones]]
+name = "foam_top"
+shape = { type = "polygon", points = [[0.7, 0.49], [0.715, 0.455], [0.745, 0.44], [0.8, 0.44], [0.813, 0.46], [0.8, 0.495]] }
+filter = { min_luma = 0.6 }
+feather = 0.02
+pattern = "flicker"
+wavelength = 14.0
+turbulence = 0.6
+luma_influence = 0.6
+contrast = 0.7
+colors = 6
+rate = 3.0
+mode = "forward"
+
+[[zones]]
+name = "foam_bottom"
+shape = { type = "polygon", points = [[0.61, 0.7], [0.65, 0.672], [0.7, 0.68], [0.78, 0.68], [0.765, 0.735], [0.7, 0.735], [0.63, 0.725]] }
+filter = { min_luma = 0.6 }
+feather = 0.02
+pattern = "flicker"
+wavelength = 14.0
+turbulence = 0.6
+luma_influence = 0.6
+contrast = 0.7
+colors = 6
+rate = 3.0
+mode = "forward"
+
+# The flames in the three lamps.
+[[zones]]
+name = "lamp_left"
+shape = { type = "ellipse", cx = 0.18, cy = 0.541, rx = 0.009, ry = 0.016 }
+filter = { min_luma = 0.74, min_sat = 0.2, hue_range = [25, 65] }
+feather = 0.0
+pattern = "flicker"
+wavelength = 7.0
+turbulence = 0.2
+luma_influence = 0.8
+contrast = 0.5
+colors = 4
+rate = 1.5
+mode = "pingpong"
+
+[[zones]]
+name = "lamp_right"
+shape = { type = "ellipse", cx = 0.606, cy = 0.449, rx = 0.009, ry = 0.018 }
+filter = { min_luma = 0.74, min_sat = 0.2, hue_range = [25, 65] }
+feather = 0.0
+pattern = "flicker"
+wavelength = 7.0
+turbulence = 0.2
+luma_influence = 0.8
+contrast = 0.5
+colors = 4
+rate = 2.25
+mode = "pingpong"
+
+[[zones]]
+name = "lamp_far"
+shape = { type = "ellipse", cx = 0.489, cy = 0.394, rx = 0.006, ry = 0.01 }
+filter = { min_luma = 0.74, min_sat = 0.2, hue_range = [25, 65] }
+feather = 0.0
+pattern = "flicker"
+wavelength = 7.0
+turbulence = 0.2
+luma_influence = 0.8
+contrast = 0.5
+colors = 4
+rate = 1.5
+mode = "pingpong"

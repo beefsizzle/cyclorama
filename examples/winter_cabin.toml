@@ -1,0 +1,108 @@
+version = 1
+fps = 20
+blend = true
+scale = "cover"
+crisp = true
+background = [
+    0,
+    0,
+    0,
+]
+
+[[cycles]]
+name = "stars"
+low = 148
+high = 157
+rate = 2.5
+mode = "forward"
+
+[[cycles]]
+name = "smoke_dark"
+low = 158
+high = 165
+rate = 2.0
+mode = "forward"
+
+[[cycles]]
+name = "smoke_light"
+low = 166
+high = 173
+rate = 2.0
+mode = "forward"
+
+[[cycles]]
+name = "far_deep"
+low = 174
+high = 181
+rate = 1.75
+mode = "sine"
+
+[[cycles]]
+name = "far_light"
+low = 182
+high = 189
+rate = 1.75
+mode = "sine"
+
+[[cycles]]
+name = "river_deep"
+low = 190
+high = 197
+rate = 1.75
+mode = "sine"
+
+[[cycles]]
+name = "river_teal"
+low = 198
+high = 205
+rate = 1.75
+mode = "sine"
+
+[[cycles]]
+name = "river_violet"
+low = 206
+high = 213
+rate = 1.75
+mode = "sine"
+
+[[cycles]]
+name = "river_dusk"
+low = 214
+high = 221
+rate = 1.75
+mode = "sine"
+
+[[cycles]]
+name = "river_sunset"
+low = 222
+high = 229
+rate = 1.75
+mode = "sine"
+
+[[cycles]]
+name = "window_reflection"
+low = 230
+high = 235
+rate = 2.5
+mode = "sine"
+
+[[cycles]]
+name = "windows"
+low = 236
+high = 243
+rate = 1.75
+mode = "pingpong"
+
+[[cycles]]
+name = "attic_window"
+low = 244
+high = 249
+rate = 2.5
+mode = "pingpong"
+
+[[cycles]]
+name = "lantern"
+low = 250
+high = 255
+rate = 2.5
+mode = "pingpong"

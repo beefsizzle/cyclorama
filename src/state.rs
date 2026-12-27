@@ -49,6 +49,13 @@ impl Wallpaper {
             .ok_or_else(|| Error::Usage("neither XDG_STATE_HOME nor HOME is set".into()))?;
         write(&path, self)
     }
+
+    /// The wallpaper itself works without it, so a mistake here only gets a message.
+    pub fn remember_or_warn(&self) {
+        if let Err(e) = self.remember() {
+            eprintln!("cyclorama: can't remember this wallpaper: {e}");
+        }
+    }
 }
 
 fn state_file() -> Option<PathBuf> {

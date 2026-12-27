@@ -231,7 +231,9 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
             }
             #[cfg(feature = "wayland")]
             {
-                let picked = image.is_some();
+                // One without a picture is the last one already, and one for a single screen stays
+                // out of it.
+                let remember = image.is_some() && output.is_none();
                 let wallpaper = match image {
                     Some(image) => Wallpaper::new(&image, config.as_deref())?,
                     None => {
@@ -255,13 +257,6 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
                     Some(_) => None,
                     None => control::socket_path(),
                 };
-                let remember = || {
-                    if picked && output.is_none() {
-                        if let Err(e) = wallpaper.remember() {
-                            eprintln!("cyclorama: can't remember this wallpaper: {e}");
-                        }
-                    }
-                };
 
                 if let Some(socket) = &control_socket {
                     let request = Request::Show(wallpaper.clone(), overrides.clone());
@@ -270,15 +265,17 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
                             "The running wallpaper now shows {}",
                             wallpaper.image.display()
                         );
-                        remember();
+                        if remember {
+                            wallpaper.remember_or_warn();
+                        }
                         return Ok(());
                     }
                 }
 
                 let scene = wallpaper.load()?;
-                remember();
                 let opts = cyclorama::wayland::RunOptions {
                     wallpaper: Some(wallpaper),
+                    remember,
                     output_filter: output,
                     overrides,
                     control_socket,

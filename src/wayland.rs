@@ -42,6 +42,8 @@ use crate::state::Wallpaper;
 pub struct RunOptions {
     /// Where the scene came from, so `SIGUSR1` can load it again. `None` for the demo.
     pub wallpaper: Option<Wallpaper>,
+    /// Remember it as the last wallpaper, once it runs.
+    pub remember: bool,
     /// Restrict wallpaper to a specific Wayland output name (e.g. `DP-1`, `eDP-1`).
     pub output_filter: Option<String>,
     /// Settings from the command line, put on top of the config at startup and after every reload.
@@ -157,6 +159,11 @@ pub fn run_wayland(mut scene: Scene, opts: RunOptions) -> Result<()> {
     WaylandSource::new(conn, event_queue)
         .insert(loop_handle)
         .map_err(|e| Error::Wayland(format!("failed to register Wayland source: {e}")))?;
+
+    // Not before, or one that can't start here would replace one that can.
+    if let (true, Some(wallpaper)) = (state.opts.remember, &state.opts.wallpaper) {
+        wallpaper.remember_or_warn();
+    }
 
     // The first events tell about the outputs, which creates the background surfaces.
     while !state.exit {

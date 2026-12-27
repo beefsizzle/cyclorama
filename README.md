@@ -1,6 +1,6 @@
 # Cyclorama
 
-Cyclorama is an animated wallpaper for Wayland. It makes water flow, lamps flicker and clouds drift in a pixel art picture by changing only its colors. This is called color cycling. You can use your own pictures, too.
+Cyclorama is an animated wallpaper for Wayland. It makes water flow, lamps flicker and clouds drift in a pixel art picture by changing only its colors. This is called color cycling. It comes with ten wallpapers, and you can make your own from a picture you like.
 
 ![A red cabin by a lake at sunset in autumn, with a flowing waterfall, rippling water and smoke from the chimney](examples/preview.gif)
 
@@ -8,14 +8,16 @@ Inspired by Mark Ferrari's color cycling art. The example pictures were made wit
 
 ## Why not just use a GIF?
 
-A GIF is a stack of pictures shown one after another, so every extra second makes the file bigger. A Cyclorama wallpaper is one single picture. Each pixel has a number that points to a color in a short list, like paint by numbers. To make the water flow, Cyclorama changes the colors in the list and never touches the numbers. That's what makes it incredibly lightweight.
-
-## What you need
-
-- A Wayland compositor with layer shell support. Cyclorama is tested on Umbriel, niri, Sway, Hyprland and KWin (KDE Plasma). It doesn't work on GNOME.
-- [Rust](https://rustup.rs), to build it.
+A GIF is a stack of pictures shown one after another, so every extra second makes the file bigger. A Cyclorama wallpaper is one single picture. Each pixel has a number that points to a color in a short list, like paint by numbers. To make the water flow, Cyclorama changes the colors in the list and never touches the numbers. That's what makes it incredibly lightweight: most wallpapers use 10 to 16 MB of memory and less than 1% of one processor core.
 
 ## Install
+
+You need:
+
+- A Wayland desktop that supports layer shell. Cyclorama is tested on Umbriel, niri, Sway, Hyprland and KDE Plasma. It doesn't work on GNOME.
+- [Rust](https://rustup.rs), to build the program.
+
+Run these commands:
 
 ```bash
 git clone https://github.com/beefsizzle/cyclorama.git
@@ -23,93 +25,111 @@ cd cyclorama
 cargo install --path .
 ```
 
-This puts the program in `~/.cargo/bin`.
+## Choose a wallpaper
 
-## Set the wallpaper
+1. Open the list:
 
-Open the list of wallpapers:
+   ```bash
+   cyclorama
+   ```
 
-```bash
-cyclorama
-```
+   If your terminal can't find the program, use `~/.cargo/bin/cyclorama`.
 
-Choose one with the arrow keys and press Enter to set it. Press `s` to stop the wallpaper and `q` to close the list. The wallpaper stays when you close the terminal.
+2. Choose a wallpaper with the arrow keys. The preview shows how it moves.
+3. Press Enter to set it.
+4. Press `q` to close the list. The wallpaper stays on your screen.
+
+To stop the wallpaper, open the list again and press `s`.
 
 ![The list in a terminal. The wallpaper you choose moves in the preview, and Enter puts it on the desktop](examples/list.gif)
 
-The preview is sharp in terminals that can show pictures, such as Ghostty and Kitty. In other terminals you see large blocks instead, but the wallpaper itself is always sharp.
+The preview is sharp in terminals that can show pictures, such as Ghostty and Kitty. Other terminals show large blocks instead. The wallpaper itself is always sharp.
 
-The list shows the wallpapers in the folder you're in, in the folder of your last wallpaper and in `~/.local/share/cyclorama`, where the examples are. If you delete an example, it stays away.
+## Start it with your desktop
 
-You can also set a wallpaper without the list:
-
-```bash
-cyclorama run examples/coastal_bridge.png
-```
-
-Press Ctrl+C to stop it. To change the wallpaper, run the command again with another picture. You don't have to stop the first one.
-
-Cyclorama remembers your last wallpaper. To start it with your desktop, add this to your compositor's autostart:
+Add this command to your compositor's autostart. It brings back your last wallpaper:
 
 ```bash
 ~/.cargo/bin/cyclorama run
 ```
 
-## Animate your own picture
+## Make your own wallpaper
 
-You need an AI chatbot that can read images. To practice first, use a picture from `examples/originals`.
+You need a picture and an AI chatbot that can read images. Gemini and ChatGPT have both worked.
 
-1. Open the list with `cyclorama` and press `n`.
-2. Choose your picture. The list shows the pictures in the folder you're in and in your Pictures and Downloads folders. To get a picture from another folder, press `f`. You can also drop a picture on the window.
-3. Press `g` and paste the picture in the chat. It has a grid that helps the chatbot find its way around it.
-4. Press `p` and paste the prompt in the same message.
-5. Copy the chatbot's whole answer and paste it in Cyclorama. You then see your wallpaper move.
-6. Press `m` to see which parts move. Each part gets its own color, and everything else turns gray. Press `m` again to go back.
-7. Press Enter, give it a name and press Enter again.
+Pixel art with water, fire, smoke or lights works best. Only colors change, so a boat or a bird stays where it is. To practice first, use a picture from `examples/originals`.
 
-If the chatbot made a mistake, press `c` to copy a message about it. Paste that in the chat, and paste the new answer in Cyclorama.
+1. Open the list and press `n`.
+2. Choose your picture and press Enter. You see the ones in the folder you're in and in your Pictures and Downloads folders. To look in another folder, press `f`. You can also drop a picture on the window.
+3. Press `g` to copy the picture, and paste it in the chat. It now has a grid, which helps the chatbot find its way around.
+4. Press `p` to copy the prompt, which tells the chatbot what to do. Paste it in the same message and send it.
+5. Copy the chatbot's whole answer and paste it in Cyclorama, usually with Ctrl+Shift+V. The preview now shows your wallpaper.
+6. Press `m` to see which parts move. Each part gets its own color, and the rest turns gray. Press `m` again to go back.
+7. Press Enter, type a name and press Enter again to save it.
 
-To copy the picture you need `wl-clipboard`. Without it, upload the file that Cyclorama shows you.
+**To copy the picture,** Cyclorama needs `wl-clipboard`. Without it, upload the file that Cyclorama shows you.
 
-Your wallpapers are saved in `~/.local/share/cyclorama`, together with the original pictures and the chatbot's answers.
+**If the answer has a mistake,** press `c` to copy a message about it. Paste the message in the chat, and paste the new answer in Cyclorama.
 
-To change a wallpaper later, choose it in the list and press `r`. The steps are the same, but the prompt now has the recipe of your wallpaper in it. Write what you want to change below it, such as "make the smoke slower". This works for wallpapers that have their original picture and recipe saved.
+**If you want something to look different,** tell the chatbot what, such as "make the smoke slower". Then paste its new answer in Cyclorama.
 
-You can also make a wallpaper without the list:
-
-```bash
-cyclorama grid picture.jpg
-cyclorama bake picture.jpg recipe.toml -o wallpaper
-```
-
-The first command makes `picture_grid.png`. Give it to the chatbot with the prompt in [`prompts/convert_wallpaper.md`](prompts/convert_wallpaper.md), and save the answer as `recipe.toml` before you use the second one.
+**To change a wallpaper later,** choose it in the list and press `r`. Follow the same steps, and write what you want to change below the prompt. This works if the wallpaper's original picture and recipe are saved, as they are for the examples and for those you make in the list.
 
 ## Change the settings
 
-Choose a wallpaper in the list and press `e`. The left and right arrow keys change a setting, and the wallpaper on your screen follows along. Press `u` to undo all your changes.
-
-The settings are in a `.toml` file with the same name as the picture, so you can also change them in a text editor:
+Choose a wallpaper in the list and press `e`. Change a setting with the left and right arrow keys. If the wallpaper is on your screen, it changes right away. Press `u` to undo all your changes.
 
 | Setting | What it does |
 |---|---|
 | `scale` | `cover` fills the screen, `contain` shows the whole picture, `integer` keeps every pixel the same size, `stretch` ignores the shape of the picture |
-| `background` | The color around the picture in `contain` and `integer`, as `[red, green, blue]` |
+| `background` | The color around the picture in `contain` and `integer` |
 | `fps` | Frames per second |
-| `blend` | `true` for smooth color changes, `false` for steps |
-| `crisp` | `true` for sharper pixels, `false` for a softer look and less memory |
-| `rate` | How fast one part of the picture moves. The list shows it next to the name of the part |
+| `blend` | On for smooth color changes, off for steps |
+| `crisp` | On for sharper pixels, off for a softer look and less memory |
+| Speed of each part | How fast that part moves. 0 keeps it still |
 
-If you used a text editor, load the changes afterwards:
+## Where your files are
+
+Your wallpapers are in `~/.local/share/cyclorama`. The examples are added the first time you open the list. If you delete one, it stays away.
+
+A wallpaper is a `.png` picture and a `.toml` file with the same name, which has the settings. The original pictures are in `originals`, and the chatbot's answers are in `recipes`.
+
+The list also shows the wallpapers in the folder you're in and in the folder of your last wallpaper.
+
+## Update
+
+Run these commands in the `cyclorama` folder you cloned:
+
+```bash
+git pull
+cargo install --path .
+```
+
+Then open the list, press `s` to stop the old version, and press Enter to start your wallpaper in the new one.
+
+## Do it without the list
+
+**Set a wallpaper.** Press Ctrl+C to stop it. To change it, run the command again with another picture:
+
+```bash
+cyclorama run examples/fall_cabin.png
+```
+
+**Use a different wallpaper on each screen.** Run one command for each screen, with the screen's name. If the name is wrong, Cyclorama tells you which screens there are. It doesn't remember these wallpapers. To start them with your desktop, put each command in your autostart, with the full paths of the program and the picture:
+
+```bash
+cyclorama run examples/fall_cabin.png --output DP-1
+```
+
+**Make a wallpaper.** Follow the steps in [`prompts/convert_wallpaper.md`](prompts/convert_wallpaper.md).
+
+**Load settings you changed in a text editor.** If there's a mistake in the file, the list shows where:
 
 ```bash
 pkill -USR1 cyclorama
 ```
 
-If the wallpaper doesn't change, choose it in the list. If there is a mistake in the file, the list shows where.
-
-## Open older formats
-
-Cyclorama also opens Deluxe Paint pictures (`.lbm`, `.bbm`, `.iff`) and CanvasCycle files (`.json`). To change their settings, convert them first:
+**Open an older format.** Cyclorama can show Deluxe Paint pictures (`.lbm`, `.bbm`, `.iff`) and CanvasCycle files (`.json`). To change their settings, convert them first:
 
 ```bash
 cyclorama convert picture.lbm -o wallpaper
@@ -117,9 +137,14 @@ cyclorama convert picture.lbm -o wallpaper
 
 ## Memory and processor use
 
-Cyclorama uses about 10–16 MB of memory on one screen and 14–24 MB on two. A wallpaper where most of the picture moves uses more: the aurora takes 23 MB on one screen and 41 MB on two. With `crisp` set to `false`, the examples use less than 10 MB on one screen.
+| | One screen | Two screens |
+|---|---|---|
+| Most wallpapers | 10 to 16 MB | 14 to 24 MB |
+| Aurora, where most of the picture moves | 23 MB | 41 MB |
 
-It uses less than 1% of one processor core. On Umbriel, niri and Sway it also rests while a fullscreen window covers it.
+To use less memory, turn off `crisp`. The examples then use less than 10 MB on one screen.
+
+On Umbriel, niri and Sway, the wallpaper also rests while a fullscreen window covers it.
 
 ## License
 

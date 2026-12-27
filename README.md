@@ -8,7 +8,7 @@ Inspired by Mark Ferrari's color cycling art. The example pictures were made wit
 
 ## Why not just use a GIF?
 
-A GIF is a stack of pictures shown one after another, so every extra second makes the file bigger. A Cyclorama wallpaper is one single picture. Each pixel has a number that points to a color in a short list, like paint by numbers. To make the water flow, Cyclorama changes the colors in the list and never touches the numbers. That's what makes it incredibly lightweight: most wallpapers use 10 to 16 MB of memory and less than 1% of one processor core.
+A GIF is a stack of pictures shown one after another, so every extra second makes the file bigger. A Cyclorama wallpaper is one single picture. Each pixel has a number that points to a color in a short list, like paint by numbers. To make the water flow, Cyclorama changes the colors in the list and never touches the numbers. That's what makes it incredibly lightweight: on one screen it uses about 8 to 25 MB of memory depending on settings, and less than 1% of one processor core.
 
 ## Install
 
@@ -83,7 +83,7 @@ Choose a wallpaper in the list and press `e`. Change a setting with the left and
 |---|---|
 | `scale` | `cover` fills the screen, `contain` shows the whole picture, `integer` keeps every pixel the same size, `stretch` ignores the shape of the picture |
 | `background` | The color around the picture in `contain` and `integer` |
-| `fps` | Frames per second |
+| `fps` | Frames per second. A lower number saves power, but the motion is less smooth |
 | `blend` | On for smooth color changes, off for steps |
 | `crisp` | On for sharper pixels, off for a softer look and less memory |
 | Speed of each part | How fast that part moves. 0 keeps it still |
@@ -135,14 +135,15 @@ pkill -USR1 cyclorama
 cyclorama convert picture.lbm -o wallpaper
 ```
 
-## Memory and processor use
+## Memory, processor and battery
 
-| | One screen | Two screens |
-|---|---|---|
-| Most wallpapers | 10 to 16 MB | 14 to 24 MB |
-| Aurora, where most of the picture moves | 23 MB | 41 MB |
+Cyclorama uses about 15 to 25 MB of memory on one screen and 25 to 40 MB on two. It depends on the size of the picture and on your compositor. To use less, turn off `crisp`. It then takes 9 to 12 MB on one screen.
 
-To use less memory, turn off `crisp`. The examples then use less than 10 MB on one screen.
+For comparison, the Fall Cabin used 16 MB on one 2560 x 1440 screen. As an 8-second GIF in `awww`, the same scene used 37 to 125 MB and 213 to 418 MB in `mpvpaper` depending on the size of the GIF.
+
+Cyclorama uses less than 1% of one processor core. Your compositor also has to redraw the screen, and that takes a little more, but only when it's visible. On Umbriel it took 1% of one core on a fast desktop and a little more on an old laptop. 
+
+To save power, choose a lower `fps`. With 10 instead of 20, this cuts the work in half.
 
 On Umbriel, niri and Sway, the wallpaper also rests while a fullscreen window covers it.
 
@@ -152,4 +153,4 @@ On Umbriel, niri and Sway, the wallpaper also rests while a fullscreen window co
 
 ## LLM usage
 
-cyclorama is written with the help of an LLM, through a harness. Every change is built, reviewed and used every day on an Intel/Nvidia laptop and an all-AMD desktop before it ships.
+cyclorama is written with the help of an LLM, through a harness. Every change is built, reviewed and tested on an Intel/Nvidia laptop and an all-AMD desktop before it ships.

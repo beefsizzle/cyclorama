@@ -172,6 +172,20 @@ fn main() {
     }
 }
 
+/// Makes glibc give the memory of a picture back to the system once it's freed.
+///
+/// By default, glibc raises its threshold for `mmap` when a large block is freed. The next picture
+/// then goes on the heap, where the memory of a large one can stay after switching to a small one.
+/// Setting the threshold, here to its default of 128 KiB, keeps it from changing.
+#[cfg(feature = "wayland")]
+fn return_freed_memory() {
+    #[cfg(all(target_os = "linux", target_env = "gnu"))]
+    // SAFETY: `mallopt` only changes a setting of the allocator. If it fails, nothing changes.
+    unsafe {
+        libc::mallopt(libc::M_MMAP_THRESHOLD, 128 * 1024);
+    }
+}
+
 /// Refuses to write over a file the command reads from (e.g. `bake wall.png recipe.toml -o wall`).
 fn protect_inputs(inputs: &[&Path], outputs: &[&Path]) -> cyclorama::Result<()> {
     for output in outputs {
@@ -242,6 +256,7 @@ fn dispatch(cli: Cli) -> cyclorama::Result<()> {
             }
             #[cfg(feature = "wayland")]
             {
+                return_freed_memory();
                 // One without a picture is the last one already, and one for a single screen stays
                 // out of it.
                 let remember = image.is_some() && output.is_none();

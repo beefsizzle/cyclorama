@@ -306,6 +306,7 @@ dependencies = [
  "calloop",
  "clap",
  "image",
+ "libc",
  "png 0.17.16",
  "ratatui",
  "rustix 1.1.7",

@@ -8,7 +8,7 @@ Inspired by Mark Ferrari's color cycling art. The example pictures were made wit
 
 ## Why not just use a GIF?
 
-A GIF stores a whole stack of pictures. A Cyclorama wallpaper is one single picture. Each pixel has a number that points to a color in a short list, like paint by numbers. To make the water flow, Cyclorama changes the colors in the list and never touches the numbers. That's what makes it incredibly lightweight compared to a GIF. On one screen it uses about 8 to 25 MB of memory depending on settings, and less than 1% of one processor core.
+A GIF stores a whole stack of pictures. A Cyclorama wallpaper is one single picture. Each pixel has a number that points to a color in a short list, like paint by numbers. To make the water flow, Cyclorama changes the colors in the list and never touches the numbers. That's what makes it incredibly lightweight compared to a GIF. On one screen it uses about 8 to 16 MB of memory depending on settings, or up to 25 MB on some compositors, and less than 1% of one processor core.
 
 ## Install
 

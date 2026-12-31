@@ -67,6 +67,12 @@ pub fn parse_canvascycle(text: &str) -> Result<Scene> {
     let json_slice = strip_jsonp(text)?;
     let raw: RawCanvasScene = serde_json::from_str(json_slice)?;
 
+    if raw.width == 0 || raw.height == 0 {
+        return Err(Error::InvalidScene(format!(
+            "CanvasCycle picture is {}x{} pixels large",
+            raw.width, raw.height
+        )));
+    }
     let expected_pixels = (raw.width as usize)
         .checked_mul(raw.height as usize)
         .ok_or_else(|| Error::InvalidScene("CanvasCycle dimensions overflow".into()))?;
@@ -181,5 +187,16 @@ mod tests {
         assert!((scene.config.cycles[0].rate - 10.0).abs() < 1e-3);
         assert_eq!(scene.config.cycles[1].mode, CycleMode::Reverse);
         assert!((scene.config.cycles[1].rate - 5.0).abs() < 1e-3);
+    }
+
+    #[test]
+    fn pictures_without_a_size_are_refused() {
+        for (width, height) in [(0, 0), (5, 0), (0, 5)] {
+            let json = format!(
+                r#"{{"width": {width}, "height": {height}, "colors": [[1, 2, 3]], "pixels": []}}"#
+            );
+            let error = parse_canvascycle(&json).unwrap_err().to_string();
+            assert!(error.contains(&format!("{width}x{height}")), "{error}");
+        }
     }
 }

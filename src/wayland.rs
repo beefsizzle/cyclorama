@@ -156,7 +156,7 @@ pub fn run_wayland(mut scene: Scene, opts: RunOptions) -> Result<()> {
         }
     }
 
-    WaylandSource::new(conn, event_queue)
+    WaylandSource::new(conn.clone(), event_queue)
         .insert(loop_handle)
         .map_err(|e| Error::Wayland(format!("failed to register Wayland source: {e}")))?;
 
@@ -170,6 +170,11 @@ pub fn run_wayland(mut scene: Scene, opts: RunOptions) -> Result<()> {
         event_loop
             .dispatch(None, &mut state)
             .map_err(|e| Error::Wayland(format!("event loop error: {e}")))?;
+        // The event loop doesn't tell about these. Without the check, it would go on without a pause
+        // on a connection that is already closed.
+        if let Some(e) = conn.protocol_error() {
+            return Err(Error::Wayland(format!("the compositor closed the connection: {e}")));
+        }
     }
 
     Ok(())
@@ -354,16 +359,16 @@ impl OutputSurface {
         Ok(())
     }
 
-    /// Paints and commits a frame if a `wl_shm` slot is available.
+    /// Paints and commits a frame if a `wl_shm` slot is available. Returns `false` if there was none.
     fn draw(
         &mut self,
         scene: &Scene,
         stepper: &PaletteStepper,
         qh: &QueueHandle<AppState>,
         request_next_frame: bool,
-    ) -> Result<()> {
+    ) -> Result<bool> {
         let (Some(renderer), Some(pool)) = (&self.renderer, &mut self.pool) else {
-            return Ok(());
+            return Ok(false);
         };
         let bw = renderer.buf_width() as i32;
         let bh = renderer.buf_height() as i32;
@@ -389,7 +394,7 @@ impl OutputSurface {
 
         let Some(slot_idx) = chosen_slot else {
             // Both buffers are still held by the compositor; skip without blocking.
-            return Ok(());
+            return Ok(false);
         };
 
         let is_full = !self.buffer_initialized[slot_idx];
@@ -429,7 +434,7 @@ impl OutputSurface {
         }
 
         wl_surface.commit();
-        Ok(())
+        Ok(true)
     }
 }
 
@@ -463,7 +468,11 @@ impl AppState {
             self.viewporter.as_ref(),
             &self.qh,
         );
-        surf.draw(&self.scene, &self.stepper, &self.qh, request_next_frame)?;
+        if !surf.draw(&self.scene, &self.stepper, &self.qh, request_next_frame)? {
+            // The new size and place still have to apply, to the picture that already shows. Without
+            // active cycles, there is no later frame that would do it.
+            surf.picture_surface().commit();
+        }
         // Last, as its commit also moves the picture.
         surf.draw_background(self.scene.config.background)
     }

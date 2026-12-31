@@ -444,7 +444,7 @@ impl Create {
                     let rows = |l: &Line| l.width().div_ceil(width).max(1) + l.width() / (width * 3);
                     text.iter().map(rows).sum::<usize>() as u16
                 };
-                let [left, right] = split(area, 46, area.width / 2, rows(area.width - 2));
+                let [left, right] = split(area, 46, area.width / 2, rows(area.width.saturating_sub(2)));
                 let text = Paragraph::new(text)
                     .wrap(Wrap { trim: false })
                     .block(Block::bordered().title(match &making.old {
@@ -796,6 +796,28 @@ mod tests {
     use super::*;
 
     const RECIPE: &str = "[output]\nwidth = 64\n\n[[zones]]\nname = \"sea\"\nshape = { type = \"full\" }\npattern = \"wave_h\"\n";
+
+    #[test]
+    fn the_window_can_be_tiny() {
+        let (dir, making) = making("cyclorama_test_tiny");
+        let mut create = Create {
+            folder: None,
+            entries: Vec::new(),
+            list: ListState::default(),
+            page: 1,
+            photo: None,
+            choosing: false,
+            making: Some(making),
+            message: None,
+        };
+        let pixels = Pixels::default();
+        for (width, height) in [(0, 9), (1, 9), (2, 9), (3, 9), (1, 1), (80, 1), (80, 0)] {
+            let backend = ratatui::backend::TestBackend::new(width, height);
+            let mut terminal = ratatui::Terminal::new(backend).unwrap();
+            terminal.draw(|frame| create.draw(frame, frame.area(), false, &pixels)).unwrap();
+        }
+        let _ = fs::remove_dir_all(&dir);
+    }
 
     fn making(name: &str) -> (PathBuf, Making) {
         let dir = std::env::temp_dir().join(name);

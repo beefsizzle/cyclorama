@@ -17,12 +17,15 @@ use rustix::event::{poll, PollFd, PollFlags, Timespec};
 
 use super::chatbot::base64;
 
+#[derive(Default)]
 pub struct Pixels {
     works: bool,
     /// What the current frame wants to show. The terminal gets it after the text.
     wanted: RefCell<Option<Picture>>,
     shown: Option<Picture>,
-    /// Goes up with every picture, for the names of the files and the ids.
+    /// The id of the last picture that was shown.
+    id: u32,
+    /// Goes up with every picture, for the names of the files.
     count: u32,
     /// The last files, which the terminal removes when it has read them.
     sent: Vec<PathBuf>,
@@ -40,8 +43,7 @@ struct Picture {
 impl Pixels {
     /// Asks the terminal. This has to come before anything else reads its answers.
     pub fn new() -> Self {
-        let mut pixels =
-            Self { works: false, wanted: RefCell::new(None), shown: None, count: 0, sent: Vec::new() };
+        let mut pixels = Self::default();
         pixels.works = pixels.ask().unwrap_or(false);
         pixels.clean_up();
         pixels
@@ -65,27 +67,32 @@ impl Pixels {
 
     /// Sends what the last frame wanted, and takes away what it didn't want any more.
     pub fn update(&mut self) -> io::Result<()> {
+        self.send(&mut io::stdout().lock())
+    }
+
+    fn send(&mut self, out: &mut impl Write) -> io::Result<()> {
         let wanted = self.wanted.take();
         if !self.works || wanted == self.shown {
             return Ok(());
         }
-        let mut out = io::stdout().lock();
-        let old = self.shown.as_ref().map(|_| id(self.count));
+        let old = self.shown.as_ref().map(|_| self.id);
         match wanted {
             Some(picture) => {
                 self.wait();
                 let file = self.write(&picture.rgb)?;
+                // Two that take turns: the new picture is there before the old one goes.
+                let id = self.id % 2 + 1;
                 let ((width, height), area) = (picture.size, picture.area);
                 write!(out, "\x1b[{};{}H", area.y + 1, area.x + 1)?;
                 write!(
                     out,
-                    "\x1b_Ga=T,q=2,C=1,t=t,f=24,s={width},v={height},c={},r={},i={};{}\x1b\\",
+                    "\x1b_Ga=T,q=2,C=1,t=t,f=24,s={width},v={height},c={},r={},i={id};{}\x1b\\",
                     area.width,
                     area.height,
-                    id(self.count),
                     base64(file.as_os_str().as_bytes())
                 )?;
                 self.shown = Some(picture);
+                self.id = id;
             }
             None => self.shown = None,
         }
@@ -166,11 +173,6 @@ impl Pixels {
     }
 }
 
-/// Two that take turns: the new picture is there before the old one goes.
-fn id(count: u32) -> u32 {
-    count % 2 + 1
-}
-
 /// The answer to the second question is there, such as `ESC [ ? 62 ; 22 c`.
 fn is_complete(answer: &[u8]) -> bool {
     let start = answer.windows(3).position(|w| w == b"\x1b[?");
@@ -219,6 +221,34 @@ mod tests {
             let area = Rect::new(2, 2, width, height);
             assert_eq!(fit((640, 360), area, (9.0, 19.0)).union(area), area);
         }
+    }
+
+    #[test]
+    fn the_right_picture_goes_after_a_failure() {
+        let mut pixels = Pixels { works: true, ..Default::default() };
+        let window = Rect::new(0, 0, 20, 10);
+        let send = |pixels: &mut Pixels, color: u8| {
+            pixels.show((1, 1), vec![color; 3], window, window);
+            let mut out = Vec::new();
+            pixels.send(&mut out).map(|()| String::from_utf8(out).unwrap())
+        };
+        let first = send(&mut pixels, 1).unwrap();
+        assert!(first.contains(",i=1;") && !first.contains("a=d"), "{first:?}");
+        let second = send(&mut pixels, 2).unwrap();
+        assert!(second.contains(",i=2;") && second.contains("a=d,d=I,q=2,i=1"), "{second:?}");
+
+        // Something is in the way of the next file.
+        let in_the_way = pixels.sent[0].with_file_name(format!(
+            "tty-graphics-protocol-cyclorama-{}-{}",
+            std::process::id(),
+            pixels.count + 1
+        ));
+        fs::write(&in_the_way, "").unwrap();
+        assert!(send(&mut pixels, 3).is_err());
+        let next = send(&mut pixels, 4).unwrap();
+        assert!(next.contains(",i=1;") && next.contains("a=d,d=I,q=2,i=2"), "{next:?}");
+        pixels.clean_up();
+        assert!(!in_the_way.exists());
     }
 
     #[test]

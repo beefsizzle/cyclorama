@@ -5,6 +5,8 @@ use std::io::{self, ErrorKind, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
+use cyclorama::bake::Recipe;
+
 /// The prompt, from the quoted part of the file for people who do it by hand.
 pub fn prompt() -> String {
     let file = include_str!("../../prompts/convert_wallpaper.md");
@@ -74,12 +76,23 @@ pub fn find_recipe(answer: &str) -> Option<String> {
     let lines: Vec<_> = answer.lines().collect();
     let is_recipe = |lines: &[&str]| lines.iter().any(|l| l.trim() == "[[zones]]");
 
+    let mut recipes = Vec::new();
     let mut fences = lines.iter().enumerate().filter(|(_, l)| l.trim_start().starts_with("```"));
     while let Some((start, _)) = fences.next() {
         let end = fences.next().map_or(lines.len(), |(end, _)| end);
         if is_recipe(&lines[start + 1..end]) {
-            return Some(lines[start + 1..end].join("\n"));
+            recipes.push(lines[start + 1..end].join("\n"));
         }
+    }
+    // The first one, unless it has a mistake and a later one with as many zones doesn't. One with
+    // fewer is only a part of it.
+    let zones = |recipe: &str| recipe.lines().filter(|l| l.trim() == "[[zones]]").count();
+    let works = |recipe: &String| {
+        zones(recipe) >= zones(&recipes[0]) && toml::from_str::<Recipe>(recipe).is_ok()
+    };
+    if !recipes.is_empty() {
+        let best = recipes.iter().position(works).unwrap_or(0);
+        return Some(recipes.swap_remove(best));
     }
 
     // Copied from the page, without the fences: from the first table to the last line of TOML.
@@ -142,8 +155,6 @@ fn without_backslashes(text: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use cyclorama::bake::Recipe;
-
     use super::*;
 
     const RECIPE: &str = "[output]\nwidth = 480\n\n[[zones]]\nname = \"sea\"\nshape = { type = \"full\" }";
@@ -201,6 +212,23 @@ mod tests {
         assert_eq!(find_recipe("I can't see a picture."), None);
         assert_eq!(find_recipe("```toml\n[output]\n```"), None);
         assert_eq!(find_recipe(""), None);
+    }
+
+    #[test]
+    fn the_first_recipe_that_works_is_used() {
+        let zone = &RECIPE[RECIPE.find("[[zones]]").unwrap()..];
+        let full = format!("{RECIPE}\n\n{zone}");
+        let broken = full.replace("width = 480", "width = = 480");
+        let answer = |recipes: &[&str]| {
+            let blocks: Vec<_> = recipes.iter().map(|r| format!("Here:\n```toml\n{r}\n```\n")).collect();
+            find_recipe(&blocks.join("\n")).unwrap()
+        };
+        assert_eq!(answer(&[&broken, &full]), full);
+        assert_eq!(answer(&[&full, zone]), full);
+        assert_eq!(answer(&[&full, &full.replace("480", "640")]), full);
+        // The mistake is shown rather than a wallpaper without the other zones.
+        assert_eq!(answer(&[&broken, zone]), broken);
+        assert_eq!(answer(&[&broken, &broken]), broken);
     }
 
     #[test]

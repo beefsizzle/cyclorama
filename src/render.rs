@@ -31,10 +31,10 @@ pub struct DirtyRenderer {
     scale_factor: u32,
     buf_width: u32,
     buf_height: u32,
-    /// `(source_pixel_index, palette_index)` for animated pixels only.
-    animated_pixels: Vec<(u32, u8)>,
-    /// Precomputed `(dst_byte_offset, palette_index)` for zero-division dirty blits.
-    animated_byte_offsets: Vec<(usize, u8)>,
+    /// Position in the buffer of the top left corner of each animated pixel.
+    animated_offsets: Vec<u32>,
+    /// The palette index of each animated pixel, in the same order.
+    animated_indices: Vec<u8>,
     /// Merged damage rectangles in *buffer* pixel coordinates.
     damage_rects: Vec<DamageRect>,
 }
@@ -59,8 +59,9 @@ impl DirtyRenderer {
             }
         }
 
-        let mut animated_pixels = Vec::new();
-        let mut animated_byte_offsets = Vec::new();
+        let count = scene.indices.iter().filter(|i| is_animated[**i as usize]).count();
+        let mut animated_offsets = Vec::with_capacity(count);
+        let mut animated_indices = Vec::with_capacity(count);
         let tile_size = 32u32;
         let tiles_x = src_width.div_ceil(tile_size) as usize;
         let tiles_y = src_height.div_ceil(tile_size) as usize;
@@ -70,9 +71,8 @@ impl DirtyRenderer {
             if is_animated[idx as usize] {
                 let x = (pos as u32) % src_width;
                 let y = (pos as u32) / src_width;
-                animated_pixels.push((pos as u32, idx));
-                let dst_byte_off = ((y as usize * k) * bw + (x as usize * k)) * 4;
-                animated_byte_offsets.push((dst_byte_off, idx));
+                animated_offsets.push(((y as usize * k) * bw + (x as usize * k)) as u32);
+                animated_indices.push(idx);
                 let tx = (x / tile_size) as usize;
                 let ty = (y / tile_size) as usize;
                 dirty_tiles[ty * tiles_x + tx] = true;
@@ -95,8 +95,8 @@ impl DirtyRenderer {
             scale_factor,
             buf_width,
             buf_height,
-            animated_pixels,
-            animated_byte_offsets,
+            animated_offsets,
+            animated_indices,
             damage_rects,
         }
     }
@@ -143,13 +143,18 @@ impl DirtyRenderer {
         &self.damage_rects
     }
 
+    /// `(position_in_the_buffer, palette_index)` of the animated pixels.
+    fn animated(&self) -> impl Iterator<Item = (usize, u8)> + '_ {
+        self.animated_offsets.iter().map(|o| *o as usize).zip(self.animated_indices.iter().copied())
+    }
+
     pub fn animated_pixel_count(&self) -> usize {
-        self.animated_pixels.len()
+        self.animated_indices.len()
     }
 
     pub fn animated_ratio(&self) -> f32 {
         let total = (self.src_width as usize * self.src_height as usize).max(1);
-        self.animated_pixels.len() as f32 / total as f32
+        self.animated_indices.len() as f32 / total as f32
     }
 
     /// Renders the entire image into a packed `Xrgb8888` (`u32`) buffer.
@@ -192,23 +197,17 @@ impl DirtyRenderer {
         debug_assert_eq!(dst.len(), (self.buf_width * self.buf_height) as usize);
         let k = self.scale_factor as usize;
         if k == 1 {
-            for &(pos, idx) in &self.animated_pixels {
-                dst[pos as usize] = lut_xrgb[idx as usize];
+            for (pos, idx) in self.animated() {
+                dst[pos] = lut_xrgb[idx as usize];
             }
             return;
         }
 
-        let sw = self.src_width as usize;
         let bw = self.buf_width as usize;
-        for &(pos, idx) in &self.animated_pixels {
-            let p = pos as usize;
-            let sx = p % sw;
-            let sy = p / sw;
+        for (pos, idx) in self.animated() {
             let color = lut_xrgb[idx as usize];
-            let base_x = sx * k;
-            let base_y = sy * k;
             for dy in 0..k {
-                let row_off = (base_y + dy) * bw + base_x;
+                let row_off = pos + dy * bw;
                 for dx in 0..k {
                     dst[row_off + dx] = color;
                 }
@@ -261,7 +260,7 @@ impl DirtyRenderer {
                 for i in 0..256 {
                     lut_b[i] = lut_xrgb[i].to_ne_bytes();
                 }
-                for &(off, idx) in &self.animated_byte_offsets {
+                for (off, idx) in self.animated().map(|(o, i)| (o * 4, i)) {
                     dst[off..off + 4].copy_from_slice(&lut_b[idx as usize]);
                 }
             }
@@ -271,7 +270,7 @@ impl DirtyRenderer {
                     let b = lut_xrgb[i].to_ne_bytes();
                     lut_pair[i] = [b[0], b[1], b[2], b[3], b[0], b[1], b[2], b[3]];
                 }
-                for &(off, idx) in &self.animated_byte_offsets {
+                for (off, idx) in self.animated().map(|(o, i)| (o * 4, i)) {
                     let pair = &lut_pair[idx as usize];
                     dst[off..off + 8].copy_from_slice(pair);
                     let r1 = off + row_bytes;
@@ -286,7 +285,7 @@ impl DirtyRenderer {
                         b[0], b[1], b[2], b[3], b[0], b[1], b[2], b[3], b[0], b[1], b[2], b[3],
                     ];
                 }
-                for &(off, idx) in &self.animated_byte_offsets {
+                for (off, idx) in self.animated().map(|(o, i)| (o * 4, i)) {
                     let triple = &lut_triple[idx as usize];
                     dst[off..off + 12].copy_from_slice(triple);
                     let r1 = off + row_bytes;
@@ -296,7 +295,7 @@ impl DirtyRenderer {
                 }
             }
             _ => {
-                for &(off, idx) in &self.animated_byte_offsets {
+                for (off, idx) in self.animated().map(|(o, i)| (o * 4, i)) {
                     let bytes = lut_xrgb[idx as usize].to_ne_bytes();
                     for dy in 0..k {
                         let r = off + dy * row_bytes;
@@ -354,9 +353,9 @@ impl DirtyRenderer {
         debug_assert_eq!(dst.len(), (self.buf_width * self.buf_height * 4) as usize);
         let k = self.scale_factor as usize;
         if k == 1 {
-            for &(pos, idx) in &self.animated_pixels {
+            for (pos, idx) in self.animated() {
                 let rgb = lut_rgb[idx as usize];
-                let off = pos as usize * 4;
+                let off = pos * 4;
                 dst[off] = rgb[0];
                 dst[off + 1] = rgb[1];
                 dst[off + 2] = rgb[2];
@@ -365,15 +364,11 @@ impl DirtyRenderer {
             return;
         }
 
-        let sw = self.src_width as usize;
         let bw = self.buf_width as usize;
-        for &(pos, idx) in &self.animated_pixels {
-            let p = pos as usize;
-            let sx = p % sw;
-            let sy = p / sw;
+        for (pos, idx) in self.animated() {
             let rgb = lut_rgb[idx as usize];
             for dy in 0..k {
-                let row = (sy * k + dy) * bw + sx * k;
+                let row = pos + dy * bw;
                 for dx in 0..k {
                     let off = (row + dx) * 4;
                     dst[off] = rgb[0];
@@ -586,14 +581,20 @@ mod tests {
             let mut buf_full = vec![0u32; buf_dirty.len()];
             let mut bytes_dirty = vec![0u8; buf_dirty.len() * 4];
             let mut bytes_full = vec![0u8; buf_dirty.len() * 4];
+            let mut rgba_dirty = vec![0u8; buf_dirty.len() * 4];
+            let mut rgba_full = vec![0u8; buf_dirty.len() * 4];
             renderer.render_full_xrgb(&scene.indices, &stepper.lut_xrgb, &mut buf_dirty);
             renderer.render_full_xrgb_bytes(&scene.indices, &stepper.lut_xrgb, &mut bytes_dirty);
+            renderer.render_full_rgba(&scene.indices, &stepper.lut_rgb, &mut rgba_dirty);
 
             stepper.step(0.35);
             renderer.render_dirty_xrgb(&stepper.lut_xrgb, &mut buf_dirty);
             renderer.render_full_xrgb(&scene.indices, &stepper.lut_xrgb, &mut buf_full);
             renderer.render_dirty_xrgb_bytes(&stepper.lut_xrgb, &mut bytes_dirty);
             renderer.render_full_xrgb_bytes(&scene.indices, &stepper.lut_xrgb, &mut bytes_full);
+            renderer.render_dirty_rgba(&stepper.lut_rgb, &mut rgba_dirty);
+            renderer.render_full_rgba(&scene.indices, &stepper.lut_rgb, &mut rgba_full);
+            assert_eq!(rgba_dirty, rgba_full);
             assert_eq!(buf_dirty, buf_full);
             assert_eq!(bytes_dirty, bytes_full);
         }

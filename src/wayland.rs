@@ -236,6 +236,14 @@ impl OutputSurface {
         self.renderer = None;
     }
 
+    /// True while the compositor still reads the first frame and no other was needed yet.
+    fn first_frame_is_pending(&mut self) -> bool {
+        match (&mut self.buffers, &mut self.pool) {
+            ([Some(first), None], Some(pool)) => first.canvas(pool).is_none(),
+            _ => false,
+        }
+    }
+
     fn ensure_renderer_and_pool(&mut self, scene: &Scene, shm: &Shm) -> Result<()> {
         let target_w = self.configured_width.saturating_mul(self.output_scale.max(1));
         let target_h = self.configured_height.saturating_mul(self.output_scale.max(1));
@@ -760,6 +768,7 @@ impl LayerShellHandler for AppState {
         };
         let surf = &mut self.surfaces[index];
 
+        let old_size = (surf.configured_width, surf.configured_height);
         let (w, h) = configure.new_size;
         if w > 0 {
             surf.configured_width = w;
@@ -768,6 +777,14 @@ impl LayerShellHandler for AppState {
             surf.configured_height = h;
         }
         surf.configured = true;
+
+        // Some compositors send the same size twice at the start. Drawing again right away would
+        // need the second buffer, which then keeps its memory without being used again.
+        let same_size = old_size == (surf.configured_width, surf.configured_height);
+        if same_size && surf.first_frame_is_pending() {
+            surf.layer.commit();
+            return;
+        }
 
         let elapsed = self.start_time.elapsed().as_secs_f64();
         self.stepper.step(elapsed);

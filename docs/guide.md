@@ -98,9 +98,9 @@ cyclorama convert picture.lbm -o wallpaper
 
 ## Memory, processor and battery
 
-Cyclorama uses about 15 to 25 MB of memory on one screen and 25 to 40 MB on two. It depends on the size of the picture and on your compositor. To use less, turn off `crisp`. It then takes 9 to 12 MB on one screen.
+Cyclorama uses about 11 to 25 MB of memory on one screen and 17 to 40 MB on two. It depends on the size of the picture and on your compositor. To use less, turn off `crisp`. It then takes 8 to 12 MB on one screen.
 
-For comparison, the Fall Cabin used 16 MB on one 2560 x 1440 screen. As an 8-second GIF, the same scene used 37 to 125 MB in `awww`, depending on the size of the GIF, and 213 MB in `mpvpaper`.
+For comparison, the Fall Cabin used 12 MB on one 2560 x 1440 screen. As an 8-second GIF, the same scene used 37 to 125 MB in `awww`, depending on the size of the GIF, and 213 MB in `mpvpaper`.
 
 Cyclorama uses less than 1% of one processor core. Your compositor also has to redraw the screen, and that takes a little more, but only when it's visible. On Umbriel it took 1% of one core on a fast desktop and a little more on an old laptop. 
 

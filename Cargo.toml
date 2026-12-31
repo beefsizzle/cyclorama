@@ -1,6 +1,6 @@
 [package]
 name = "cyclorama"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 description = "Ultra-lightweight Wayland color-cycling animated wallpaper engine"
 license = "MIT"
